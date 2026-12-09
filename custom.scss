@@ -833,9 +833,12 @@ body.quarto-dark,
   margin-top: 0.85rem;
 
   > summary {
-    display: block;
-    position: relative;
-    padding-left: 1.1rem;
+    display: grid;
+    grid-template-columns: 1.1rem minmax(0, 1fr);
+    align-items: start;
+    // Match the title's font metrics so the chevron box equals one title line
+    font-size: 0.9rem;
+    line-height: 1.5;
     cursor: pointer;
     list-style: none;
 
@@ -843,36 +846,40 @@ body.quarto-dark,
       display: none;
     }
 
+    // Chevron: a box one title-line tall with the icon centered in it,
+    // so it stays aligned with the first line even when the title wraps.
     &::before {
       content: "";
-      position: absolute;
-      left: 0.1rem;
-      top: 0.5em;
-      width: 0.42rem;
-      height: 0.42rem;
-      border-right: 1.5px solid var(--sk-text-muted);
-      border-bottom: 1.5px solid var(--sk-text-muted);
-      transform: rotate(-45deg);
+      grid-column: 1;
+      grid-row: 1;
+      width: 0.7rem;
+      height: 1.5em;
+      background-color: var(--sk-text-muted);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 0.7rem 0.7rem no-repeat;
       transition: transform 0.2s ease;
     }
 
     .sk-entry-subheading {
-      display: inline;
+      grid-column: 2;
       margin: 0;
     }
 
     .sk-entry-advisor {
+      grid-column: 2;
       margin: 0.1rem 0 0;
     }
 
     &:hover .sk-entry-subheading {
       color: var(--sk-accent);
     }
+
+    &:hover::before {
+      background-color: var(--sk-accent);
+    }
   }
 
   &[open] > summary::before {
-    transform: rotate(45deg);
-    top: 0.4em;
+    transform: rotate(90deg);
   }
 
   > .sk-entry-bullets {
@@ -1007,11 +1014,16 @@ body.quarto-dark,
     border: 1px solid #BBF7D0;
   }
 
-  &.pub-preprint,
-  &.pub-manuscript {
+  &.pub-preprint {
     color: #7C2D12;
     background: #FFEDD5;
     border: 1px solid #FED7AA;
+  }
+
+  &.pub-manuscript {
+    color: #4B5563;
+    background: #F3F4F6;
+    border: 1px solid #E5E7EB;
   }
 
   &.pub-conference {
@@ -1034,11 +1046,16 @@ body.quarto-dark .sk-pub-type-badge {
     border-color: rgba(134, 239, 172, 0.28);
   }
 
-  &.pub-preprint,
-  &.pub-manuscript {
+  &.pub-preprint {
     color: #FDBA74;
     background: rgba(124, 45, 18, 0.26);
     border-color: rgba(253, 186, 116, 0.28);
+  }
+
+  &.pub-manuscript {
+    color: #D1D5DB;
+    background: rgba(156, 163, 175, 0.16);
+    border-color: rgba(209, 213, 219, 0.24);
   }
 
   &.pub-conference {

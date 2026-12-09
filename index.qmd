@@ -23,10 +23,10 @@ include-in-header:
     </div>
     <div class="sk-about-copy">
       <p class="sk-about-intro">
-        I’m an undergraduate chemistry student at KAIST in <a class="sk-lab-link" href="https://wooyoun.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">Prof. Woo Youn Kim’s group<span class="sk-link-icon" aria-hidden="true"></span><span class="visually-hidden"> website</span></a>, where I build generative models for molecular and biological systems. Before that, I studied reaction mechanisms through quantum-chemical calculations and built new materials by hand at the bench.
+        I’m an undergraduate chemistry student at KAIST in <a class="sk-lab-link" href="https://wooyoun.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">Prof. Woo Youn Kim’s group<span class="sk-link-icon" aria-hidden="true"></span><span class="visually-hidden"> website</span></a>, where I build generative models for molecular and biological systems. Before that, I studied reaction mechanisms through quantum chemical calculations and built new materials by hand at the bench.
       </p>
       <p class="sk-about-intro">
-        Molecules and proteins always move with a direction, even when it is hard to see. I love asking where they are heading, and why. From electrons to living systems, I believe these are not separate questions but one, asked at different scales.
+        Molecules, proteins, and everything built from them always follow a direction, even one we cannot yet see. I love asking where they are heading, and why. From electrons to living systems, I believe these are not separate questions but one, asked at different scales.
       </p>
       <div class="sk-social-links">
         <a class="sk-scholar-link" href="https://scholar.google.com/citations?user=_5y9eGkAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar profile">
