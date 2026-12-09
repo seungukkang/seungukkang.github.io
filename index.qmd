@@ -4,7 +4,7 @@ page-layout: article
 include-in-header:
   text: |
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 ---
 
 ```{=html}
@@ -19,8 +19,15 @@ include-in-header:
            alt="Seunguk Kang"
            class="sk-profile-img">
       <h1 class="sk-profile-name">Seunguk Kang</h1>
-      <p class="sk-profile-role">Researcher · AI &amp; Computational Chemistry</p>
-      <div class="sk-profile-divider" aria-hidden="true"></div>
+      <p class="sk-profile-role">Chemist and AI Researcher</p>
+    </div>
+    <div class="sk-about-copy">
+      <p class="sk-about-intro">
+        I’m an undergraduate chemistry student at KAIST in <a class="sk-lab-link" href="https://wooyoun.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">Prof. Woo Youn Kim’s group<span class="sk-link-icon" aria-hidden="true"></span><span class="visually-hidden"> website</span></a>, where I build generative models for molecular and biological systems. Before that, I studied reaction mechanisms through quantum-chemical calculations and built new materials by hand at the bench.
+      </p>
+      <p class="sk-about-intro">
+        Molecules and proteins always move with a direction, even when it is hard to see. I love asking where they are heading, and why. From electrons to living systems, I believe these are not separate questions but one, asked at different scales.
+      </p>
       <div class="sk-social-links">
         <a class="sk-scholar-link" href="https://scholar.google.com/citations?user=_5y9eGkAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar profile">
           <i class="bi bi-mortarboard" aria-hidden="true"></i>
@@ -43,17 +50,6 @@ include-in-header:
           CV
         </a>
       </div>
-    </div>
-    <div class="sk-about-copy">
-      <p class="sk-about-intro">
-        I’m an undergraduate chemistry student at KAIST, conducting research in <a class="sk-lab-link" href="https://wooyoun.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">Prof. Woo Youn Kim’s group<span class="sk-link-icon" aria-hidden="true"></span><span class="visually-hidden"> website</span></a>. My current work combines molecular generative modeling with nonequilibrium statistical mechanics to estimate free-energy differences for molecular conformational ensembles.
-      </p>
-      <p class="sk-about-intro">
-        My research experience spans experimental materials chemistry, computational reaction mechanisms, and molecular machine learning. Across these areas, I’m interested in how molecular structure, local environments, and physical constraints shape chemical behavior.
-      </p>
-      <p class="sk-about-intro">
-        In the long term, I hope to apply these approaches to biological problems, including the molecular mechanisms of Alzheimer’s disease and the dynamics of intrinsically disordered proteins.
-      </p>
     </div>
   </div>
 

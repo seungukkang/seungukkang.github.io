@@ -10,7 +10,7 @@
 $link-decoration: none;
 
 // Font
-$font-family-sans-serif: 'Inter', system-ui, -apple-system, sans-serif;
+$font-family-sans-serif: 'Google Sans Flex', system-ui, -apple-system, sans-serif;
 $font-family-monospace: 'JetBrains Mono', 'Fira Code', monospace;
 $font-size-root: 16px;
 $line-height-base: 1.7;
@@ -66,7 +66,7 @@ body.quarto-dark,
 body {
   background-color: var(--sk-bg-primary);
   color: var(--sk-text-primary);
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Google Sans Flex', system-ui, sans-serif;
   font-size: 16.5px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -104,7 +104,7 @@ a {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
   color: var(--sk-text-primary);
   letter-spacing: 0;
@@ -146,7 +146,7 @@ hr {
   backdrop-filter: saturate(180%) blur(12px);
 
   .navbar-brand {
-    font-weight: 650;
+    font-weight: 550;
     font-size: 1rem;
     color: var(--sk-text-primary) !important;
     letter-spacing: 0;
@@ -432,7 +432,7 @@ body.quarto-dark .navbar[data-bs-theme="dark"] {
 
 .page-title {
   font-size: 2rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0;
   margin-bottom: 0.25rem;
 }
@@ -562,7 +562,7 @@ body.quarto-dark,
   h2 {
     color: var(--sk-text-primary);
     font-size: 1.38rem;
-    font-weight: 700;
+    font-weight: 600;
     margin: 0 0 1.6rem;
     padding: 0;
     text-align: center;
@@ -605,7 +605,7 @@ body.quarto-dark,
 .sk-profile-name {
   color: var(--sk-text-primary);
   font-size: 1.78rem;
-  font-weight: 730;
+  font-weight: 630;
   line-height: 1.1;
   letter-spacing: 0;
   margin: 1.05rem 0 0.42rem;
@@ -618,20 +618,12 @@ body.quarto-dark,
   margin: 0;
 }
 
-.sk-profile-divider {
-  width: 52px;
-  height: 1px;
-  margin: 0.9rem auto 0.85rem;
-  background: var(--sk-border);
-}
-
 .sk-social-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
   gap: 0.5rem;
-  width: 100%;
-  max-width: 214px;
-  margin: 0 auto;
+  margin: 0.4rem 0 0;
 
   a {
     display: inline-flex;
@@ -661,10 +653,6 @@ body.quarto-dark,
     font-size: 0.95rem;
     line-height: 1;
   }
-
-  .sk-scholar-link {
-    grid-column: 1 / -1;
-  }
 }
 
 .sk-entry-list {
@@ -692,7 +680,7 @@ body.quarto-dark,
 
   h3 {
     font-size: 1.06rem;
-    font-weight: 650;
+    font-weight: 550;
     line-height: 1.35;
     margin: 0 0 0.25rem;
     color: var(--sk-text-primary);
@@ -828,7 +816,7 @@ body.quarto-dark,
 .sk-entry-subheading {
   color: var(--sk-text-primary);
   font-size: 0.9rem;
-  font-weight: 650;
+  font-weight: 550;
   line-height: 1.5;
   margin: 1rem 0 0;
 }
@@ -859,7 +847,7 @@ body.quarto-dark,
 .sk-publication-title {
   color: var(--sk-text-primary);
   font-size: 1.04rem;
-  font-weight: 650;
+  font-weight: 550;
   line-height: 1.42;
   margin: 0 0 0.25rem;
 }
@@ -875,7 +863,7 @@ body.quarto-dark,
 .sk-publication-number {
   color: var(--sk-text-secondary);
   font-size: 0.78rem;
-  font-weight: 650;
+  font-weight: 550;
   font-variant-numeric: tabular-nums;
 }
 
@@ -907,7 +895,7 @@ body.quarto-dark,
     color: var(--sk-text-secondary);
     background: var(--sk-surface);
     font-size: 0.74rem;
-    font-weight: 650;
+    font-weight: 550;
     line-height: 1;
     text-decoration: none;
     transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
@@ -927,7 +915,7 @@ body.quarto-dark,
   border-radius: 999px;
   padding: 0.08rem 0.46rem;
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.35;
   vertical-align: 0.08em;
   white-space: nowrap;
@@ -1016,7 +1004,7 @@ body.quarto-dark .sk-pub-type-badge {
   h3 {
     color: var(--sk-text-primary);
     font-size: 1rem;
-    font-weight: 650;
+    font-weight: 550;
     line-height: 1.42;
     margin: 0;
   }
@@ -1288,4 +1276,9 @@ body.quarto-dark .sk-type-badge {
   .sk-about-page {
     padding: 0 1rem;
   }
+}
+
+// Bold text: one step lighter than Bootstrap default (bolder -> 600)
+strong, b {
+  font-weight: 600;
 }

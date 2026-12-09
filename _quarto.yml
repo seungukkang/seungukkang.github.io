@@ -37,7 +37,7 @@ format:
     number-sections: false
     smooth-scroll: true
     highlight-style: github
-    mainfont: "Inter"
+    mainfont: "Google Sans Flex"
     monofont: "JetBrains Mono"
     fontsize: 1rem
     linestretch: 1.7
