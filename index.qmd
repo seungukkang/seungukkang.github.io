@@ -110,21 +110,33 @@ include-in-header:
               <span>Dec. 2025 - Present</span>
             </div>
           </div>
-          <h4 class="sk-entry-subheading">Neural Free-Energy Estimation for Molecular Ensembles</h4>
-          <ul class="sk-entry-bullets">
-            <li>Developing a free-energy estimation framework that uses a stochastic-interpolant model to propose transport paths between a harmonic reference and molecular Boltzmann distributions, with free-energy differences estimated from endpoint densities and forward–reverse path probabilities using Bennett acceptance ratio (BAR).</li>
-            <li>Adapted and retrained DiTMC for Boltzmann-weighted ensemble generation and built the main inference pipeline, including transport kernels, work calculations, reverse-start sampling, BAR estimation, and diagnostic analyses.</li>
-          </ul>
-          <h4 class="sk-entry-subheading">Full-Atom Antibody Design with Antigen Flexibility</h4>
-          <ul class="sk-entry-bullets">
-            <li>Investigated full-atom antibody design accounting for antigen flexibility and induced fit with an E(3)-equivariant generative framework.</li>
-            <li>Designed and implemented auxiliary losses for atomic clashes and backbone and side-chain geometry, accounting for valid disulfide bonds; developed visualization and validation tools to assess structural accuracy and physical plausibility.</li>
-          </ul>
-          <h4 class="sk-entry-subheading">AD-Agent: Mechanism-Aware Drug Repurposing for Alzheimer’s Disease</h4>
-          <ul class="sk-entry-bullets">
-            <li>Investigated mechanism-guided drug repurposing for Alzheimer’s disease using multi-agent reasoning.</li>
-            <li>Implemented OpenTargets retrieval functions to integrate mechanistic and clinical evidence with traceable sources.</li>
-          </ul>
+          <details class="sk-project">
+            <summary>
+              <h4 class="sk-entry-subheading">Neural Free-Energy Estimation for Molecular Ensembles</h4>
+            </summary>
+            <ul class="sk-entry-bullets">
+              <li>Developing a free-energy estimation framework that uses a stochastic-interpolant model to propose transport paths between a harmonic reference and molecular Boltzmann distributions, with free-energy differences estimated from endpoint densities and forward–reverse path probabilities using Bennett acceptance ratio (BAR).</li>
+              <li>Adapted and retrained DiTMC for Boltzmann-weighted ensemble generation and built the main inference pipeline, including transport kernels, work calculations, reverse-start sampling, BAR estimation, and diagnostic analyses.</li>
+            </ul>
+          </details>
+          <details class="sk-project">
+            <summary>
+              <h4 class="sk-entry-subheading">Full-Atom Antibody Design with Antigen Flexibility</h4>
+            </summary>
+            <ul class="sk-entry-bullets">
+              <li>Investigated full-atom antibody design accounting for antigen flexibility and induced fit with an E(3)-equivariant generative framework.</li>
+              <li>Designed and implemented auxiliary losses for atomic clashes and backbone and side-chain geometry, accounting for valid disulfide bonds; developed visualization and validation tools to assess structural accuracy and physical plausibility.</li>
+            </ul>
+          </details>
+          <details class="sk-project">
+            <summary>
+              <h4 class="sk-entry-subheading">AD-Agent: Mechanism-Aware Drug Repurposing for Alzheimer’s Disease</h4>
+            </summary>
+            <ul class="sk-entry-bullets">
+              <li>Investigated mechanism-guided drug repurposing for Alzheimer’s disease using multi-agent reasoning.</li>
+              <li>Implemented OpenTargets retrieval functions to integrate mechanistic and clinical evidence with traceable sources.</li>
+            </ul>
+          </details>
         </div>
       </article>
 
@@ -140,18 +152,26 @@ include-in-header:
               <span>Jan. 2024 - Dec. 2025</span>
             </div>
           </div>
-          <h4 class="sk-entry-subheading">Brønsted Acid-Assisted Solid-State [2+2] Photocycloaddition</h4>
-          <p class="sk-entry-advisor">Collaboration: Prof. Tehshik P. Yoon, University of Wisconsin–Madison</p>
-          <ul class="sk-entry-bullets">
-            <li>Investigated how the local molecular environment and water influence selectivity and reactivity using DFT, molecular dynamics, and QM/MM calculations.</li>
-            <li>Applied explicit-environment modeling to reproduce the observed diastereoselectivity that conventional DFT solvation models could not capture. <a href="#photocycloaddition-manuscript">Manuscript in preparation.</a></li>
-          </ul>
-          <h4 class="sk-entry-subheading">Enantioselective Olefin 1,2-Arylamination with Chiral Indenyl–Rh Catalysts</h4>
-          <p class="sk-entry-advisor">Collaboration: Prof. Simon B. Blakey, Emory University</p>
-          <ul class="sk-entry-bullets">
-            <li>Investigated indenyl effects and how N-protecting groups modulate nitrogen nucleophilicity and chemoselectivity between arylamination and aziridination using DFT calculations.</li>
-            <li>Proposed additional ligand controls, including saturated indenyl derivatives, to test the model of asymmetric orbital interactions underlying the indenyl effect. <a href="#arylamination-publication">Published in ACS Catalysis (2026).</a></li>
-          </ul>
+          <details class="sk-project">
+            <summary>
+              <h4 class="sk-entry-subheading">Brønsted Acid-Assisted Solid-State [2+2] Photocycloaddition <a class="sk-project-pub pub-manuscript" href="#photocycloaddition-manuscript">Manuscript in prep.</a></h4>
+              <p class="sk-entry-advisor">Collaboration: Prof. Tehshik P. Yoon, University of Wisconsin–Madison</p>
+            </summary>
+            <ul class="sk-entry-bullets">
+              <li>Investigated how the local molecular environment and water influence selectivity and reactivity using DFT, molecular dynamics, and QM/MM calculations.</li>
+              <li>Applied explicit-environment modeling to reproduce the observed diastereoselectivity that conventional DFT solvation models could not capture.</li>
+            </ul>
+          </details>
+          <details class="sk-project">
+            <summary>
+              <h4 class="sk-entry-subheading">Enantioselective Olefin 1,2-Arylamination with Chiral Indenyl–Rh Catalysts <a class="sk-project-pub pub-journal" href="#arylamination-publication">ACS Catal. 2026</a></h4>
+              <p class="sk-entry-advisor">Collaboration: Prof. Simon B. Blakey, Emory University</p>
+            </summary>
+            <ul class="sk-entry-bullets">
+              <li>Investigated indenyl effects and how N-protecting groups modulate nitrogen nucleophilicity and chemoselectivity between arylamination and aziridination using DFT calculations.</li>
+              <li>Proposed additional ligand controls, including saturated indenyl derivatives, to test the model of asymmetric orbital interactions underlying the indenyl effect.</li>
+            </ul>
+          </details>
         </div>
       </article>
 
@@ -167,12 +187,16 @@ include-in-header:
               <span>Jun. 2023 - Dec. 2023</span>
             </div>
           </div>
-          <h4 class="sk-entry-subheading">Tunable Electrical Conductance Anisotropy in MOF–Polymer Composites</h4>
-          <ul class="sk-entry-bullets">
-            <li>Synthesized oxidation-sensitive Cu<sub>3</sub>(HHTP)<sub>2</sub> and its derivatives, maintaining material quality and consistency for conductive MOF–polymer composites.</li>
-            <li>Optimized voltage conditions for electric-field alignment of MOFs in a polymer matrix while avoiding solvent evaporation and material shortage in the ITO film. <a href="#mof-publication">Published in Small (2024); featured on the front cover.</a></li>
-            <li>Also investigated MOF–polymer composites as selective gas sensors.</li>
-          </ul>
+          <details class="sk-project">
+            <summary>
+              <h4 class="sk-entry-subheading">Tunable Electrical Conductance Anisotropy in MOF–Polymer Composites <a class="sk-project-pub pub-journal" href="#mof-publication">Small 2024 · Cover</a></h4>
+            </summary>
+            <ul class="sk-entry-bullets">
+              <li>Synthesized oxidation-sensitive Cu<sub>3</sub>(HHTP)<sub>2</sub> and its derivatives, maintaining material quality and consistency for conductive MOF–polymer composites.</li>
+              <li>Optimized voltage conditions for electric-field alignment of MOFs in a polymer matrix while avoiding solvent evaporation and material shortage in the ITO film.</li>
+              <li>Also investigated MOF–polymer composites as selective gas sensors.</li>
+            </ul>
+          </details>
         </div>
       </article>
 
@@ -188,16 +212,24 @@ include-in-header:
               <span>Apr. 2019 - Dec. 2021</span>
             </div>
           </div>
-          <h4 class="sk-entry-subheading">Activation and Adsorption Studies of MOFs and Zeolites</h4>
-          <ul class="sk-entry-bullets">
-            <li>Performed gas and ion exchange experiments on zeolite single crystals under high-vacuum conditions.</li>
-            <li>Developed mild activation protocols for fragile porphyrin-based metal-organic frameworks to improve gas adsorption.</li>
-          </ul>
-          <h4 class="sk-entry-subheading">Biocompatible Metal–Tartrate MOFs and Their Antibacterial Properties</h4>
-          <p class="sk-entry-advisor">Singapore International Collaborative Research Program · Team Leader</p>
-          <ul class="sk-entry-bullets">
-            <li>Synthesized Zn-, Co-, and Ag-tartrate MOFs through rapid room-temperature self-assembly and investigated their antibacterial properties.</li>
-          </ul>
+          <details class="sk-project">
+            <summary>
+              <h4 class="sk-entry-subheading">Activation and Adsorption Studies of MOFs and Zeolites</h4>
+            </summary>
+            <ul class="sk-entry-bullets">
+              <li>Performed gas and ion exchange experiments on zeolite single crystals under high-vacuum conditions.</li>
+              <li>Developed mild activation protocols for fragile porphyrin-based metal-organic frameworks to improve gas adsorption.</li>
+            </ul>
+          </details>
+          <details class="sk-project">
+            <summary>
+              <h4 class="sk-entry-subheading">Biocompatible Metal–Tartrate MOFs and Their Antibacterial Properties</h4>
+              <p class="sk-entry-advisor">Singapore International Collaborative Research Program · Team Leader</p>
+            </summary>
+            <ul class="sk-entry-bullets">
+              <li>Synthesized Zn-, Co-, and Ag-tartrate MOFs through rapid room-temperature self-assembly and investigated their antibacterial properties.</li>
+            </ul>
+          </details>
         </div>
       </article>
     </div>

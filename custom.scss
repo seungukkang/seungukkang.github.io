@@ -526,7 +526,7 @@ body.quarto-dark,
   grid-template-columns: 245px minmax(0, 1fr);
   gap: 4rem;
   align-items: center;
-  padding: 3.1rem 0 3rem;
+  padding: 2.4rem 0 2.2rem;
   border-bottom: 1px solid var(--sk-border);
 
   > div {
@@ -557,15 +557,15 @@ body.quarto-dark,
 }
 
 .sk-about-section {
-  margin: 3.4rem 0;
+  margin: 2.4rem 0;
 
   h2 {
     color: var(--sk-text-primary);
     font-size: 1.38rem;
     font-weight: 600;
-    margin: 0 0 1.6rem;
+    margin: 0 0 0.9rem;
     padding: 0;
-    text-align: center;
+    text-align: left;
     border-bottom: 0;
 
     &::after {
@@ -573,7 +573,7 @@ body.quarto-dark,
       display: block;
       width: 46px;
       height: 1px;
-      margin: 0.55rem auto 0;
+      margin: 0.45rem 0 0;
       background: var(--sk-text-primary);
     }
   }
@@ -819,6 +819,87 @@ body.quarto-dark,
   font-weight: 550;
   line-height: 1.5;
   margin: 1rem 0 0;
+}
+
+// Readable line length for long research/publication text
+.sk-entry-bullets,
+.sk-entry-advisor,
+.sk-publication > div {
+  max-width: 860px;
+}
+
+// Collapsible research projects: title (+ publication badge) stays visible
+.sk-project {
+  margin-top: 0.85rem;
+
+  > summary {
+    display: block;
+    position: relative;
+    padding-left: 1.1rem;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0.1rem;
+      top: 0.5em;
+      width: 0.42rem;
+      height: 0.42rem;
+      border-right: 1.5px solid var(--sk-text-muted);
+      border-bottom: 1.5px solid var(--sk-text-muted);
+      transform: rotate(-45deg);
+      transition: transform 0.2s ease;
+    }
+
+    .sk-entry-subheading {
+      display: inline;
+      margin: 0;
+    }
+
+    .sk-entry-advisor {
+      margin: 0.1rem 0 0;
+    }
+
+    &:hover .sk-entry-subheading {
+      color: var(--sk-accent);
+    }
+  }
+
+  &[open] > summary::before {
+    transform: rotate(45deg);
+    top: 0.4em;
+  }
+
+  > .sk-entry-bullets {
+    margin: 0.35rem 0 0 1.1rem;
+  }
+}
+
+.sk-project-pub {
+  margin-left: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+
+  &.pub-journal {
+    color: var(--sk-accent);
+  }
+
+  &.pub-manuscript {
+    color: var(--sk-text-muted);
+    font-style: italic;
+  }
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 .sk-publication-list {
@@ -1181,7 +1262,7 @@ body.quarto-dark .sk-type-badge {
   .sk-about-hero {
     grid-template-columns: 1fr;
     gap: 1.5rem;
-    padding: 2.6rem 0 2.8rem;
+    padding: 2rem 0 2rem;
   }
 
   .sk-profile-img {
@@ -1203,10 +1284,10 @@ body.quarto-dark .sk-type-badge {
   }
 
   .sk-about-section {
-    margin: 3.35rem 0;
+    margin: 2.2rem 0;
 
     h2 {
-      margin-bottom: 1.55rem;
+      margin-bottom: 0.85rem;
     }
   }
 
