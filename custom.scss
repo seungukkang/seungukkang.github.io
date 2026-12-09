@@ -869,12 +869,15 @@ body.quarto-dark,
       margin: 0.1rem 0 0;
     }
 
-    &:hover .sk-entry-subheading {
-      color: var(--sk-accent);
-    }
+    // Hover colors only on real pointers; on touch they would stick after a tap
+    @media (hover: hover) {
+      &:hover .sk-entry-subheading {
+        color: var(--sk-accent);
+      }
 
-    &:hover::before {
-      background-color: var(--sk-accent);
+      &:hover::before {
+        background-color: var(--sk-accent);
+      }
     }
   }
 
@@ -1123,7 +1126,8 @@ body.quarto-dark .sk-pub-type-badge {
   > summary {
     order: 2;
     align-self: flex-start;
-    margin-top: 0.7rem;
+    margin-top: 0.35rem;
+    padding: 0.55rem 0.6rem 0.55rem 0; // larger touch target
     font-size: 0.84rem;
     font-weight: 500;
     color: var(--sk-accent);
@@ -1134,9 +1138,11 @@ body.quarto-dark .sk-pub-type-badge {
       display: none;
     }
 
-    &:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
     }
   }
 
