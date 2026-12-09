@@ -1115,6 +1115,51 @@ body.quarto-dark .sk-pub-type-badge {
   }
 }
 
+// "Show N more" for long activity lists (e.g. Honors and Awards)
+.sk-more {
+  display: flex;
+  flex-direction: column;
+
+  > summary {
+    order: 2;
+    align-self: flex-start;
+    margin-top: 0.7rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--sk-accent);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  .sk-more-open {
+    display: none;
+  }
+
+  &[open] {
+    .sk-more-closed {
+      display: none;
+    }
+
+    .sk-more-open {
+      display: inline;
+    }
+  }
+
+  // Revealed items continue the list: keep normal spacing on the first one
+  .sk-activity:first-child {
+    padding-top: 0.82rem;
+  }
+}
+
 .sk-award-badge {
   display: inline-flex;
   align-items: center;

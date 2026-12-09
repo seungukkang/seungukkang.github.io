@@ -112,10 +112,10 @@ include-in-header:
           </div>
           <details class="sk-project">
             <summary>
-              <h4 class="sk-entry-subheading">Neural Free-Energy Estimation for Molecular Ensembles</h4>
+              <h4 class="sk-entry-subheading">Neural Free Energy Estimation for Molecular Ensembles</h4>
             </summary>
             <ul class="sk-entry-bullets">
-              <li>Developing a free-energy estimator that accounts for full conformational ensembles far more efficiently than molecular dynamics sampling, using forward–reverse path reweighting to keep estimates physically consistent even when the underlying generative model is imperfect.</li>
+              <li>Developing a free energy estimator that accounts for full conformational ensembles far more efficiently than molecular dynamics sampling, using forward–reverse path reweighting to keep estimates physically consistent even when the underlying generative model is imperfect.</li>
               <li>Adapted and retrained DiTMC for Boltzmann-weighted ensemble generation and built the main inference pipeline, including transport kernels, work calculations, reverse-start sampling, BAR estimation, and diagnostic analyses.</li>
             </ul>
           </details>
@@ -317,33 +317,53 @@ include-in-header:
         </div>
       </article>
 
-      <article class="sk-activity">
-        <div>
-          <h3>Thailand International Science Fair <span class="sk-type-badge type-oral">Oral</span></h3>
-          <p>Improvement of Gas Adsorption Efficiency of Fragile Porphyrin-based MOFs</p>
-        </div>
-        <div class="sk-activity-meta">
-          <span>2021</span>
-        </div>
-      </article>
+      <details class="sk-more">
+        <summary><span class="sk-more-closed">Show more</span><span class="sk-more-open">Show less</span></summary>
+        <div class="sk-activity-list">
+          <article class="sk-activity">
+            <div>
+              <h3>Thailand International Science Fair <span class="sk-type-badge type-oral">Oral</span></h3>
+              <p>Improvement of Gas Adsorption Efficiency of Fragile Porphyrin-based MOFs</p>
+            </div>
+            <div class="sk-activity-meta">
+              <span>2021</span>
+            </div>
+          </article>
 
-      <article class="sk-activity">
-        <div>
-          <h3>Autumn Conference of the Korean Polymer Society <span class="sk-type-badge type-poster">Poster</span></h3>
-          <p>Improvement of Gas Adsorption Efficiency of Fragile Porphyrin-based MOFs</p>
-        </div>
-        <div class="sk-activity-meta">
-          <span>2020</span>
-        </div>
-      </article>
+          <article class="sk-activity">
+            <div>
+              <h3>Autumn Conference of the Korean Polymer Society <span class="sk-type-badge type-poster">Poster</span></h3>
+              <p>Improvement of Gas Adsorption Efficiency of Fragile Porphyrin-based MOFs</p>
+            </div>
+            <div class="sk-activity-meta">
+              <span>2020</span>
+            </div>
+          </article>
 
+          <article class="sk-activity">
+            <div>
+              <h3>Japan Super Science Fair <span class="sk-type-badge type-oral">Oral</span></h3>
+              <p>Optimizing Synthesis Conditions of PPF-4: Effect of Acid Addition on Crystal Growth</p>
+            </div>
+            <div class="sk-activity-meta">
+              <span>2020</span>
+            </div>
+          </article>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="sk-about-section" id="academic-service">
+    <h2>Academic Service</h2>
+    <div class="sk-activity-list">
       <article class="sk-activity">
         <div>
-          <h3>Japan Super Science Fair <span class="sk-type-badge type-oral">Oral</span></h3>
-          <p>Optimizing Synthesis Conditions of PPF-4: Effect of Acid Addition on Crystal Growth</p>
+          <h3>Subreviewer</h3>
+          <p>RECOMB 2027 (Research in Computational Molecular Biology).</p>
         </div>
         <div class="sk-activity-meta">
-          <span>2020</span>
+          <span>2027</span>
         </div>
       </article>
     </div>
@@ -383,55 +403,60 @@ include-in-header:
         </div>
       </article>
 
-      <article class="sk-activity">
-        <div>
-          <h3>Meritorious Service Award</h3>
-          <p>Graduation of Korea Science Academy.</p>
-        </div>
-        <div class="sk-activity-meta">
-          <span>2021</span>
-        </div>
-      </article>
+      <details class="sk-more">
+        <summary><span class="sk-more-closed">Show more</span><span class="sk-more-open">Show less</span></summary>
+        <div class="sk-activity-list">
+          <article class="sk-activity">
+            <div>
+              <h3>Meritorious Service Award</h3>
+              <p>Graduation of Korea Science Academy.</p>
+            </div>
+            <div class="sk-activity-meta">
+              <span>2021</span>
+            </div>
+          </article>
 
-      <article class="sk-activity">
-        <div>
-          <h3>Academic Excellence Award and Comprehensive Studies Award</h3>
-          <p>Chemistry Department, Korea Science Academy. 1st and 2nd semesters.</p>
-        </div>
-        <div class="sk-activity-meta">
-          <span>2020, 2021</span>
-        </div>
-      </article>
+          <article class="sk-activity">
+            <div>
+              <h3>Academic Excellence Award and Comprehensive Studies Award</h3>
+              <p>Chemistry Department, Korea Science Academy. 1st and 2nd semesters.</p>
+            </div>
+            <div class="sk-activity-meta">
+              <span>2020, 2021</span>
+            </div>
+          </article>
 
-      <article class="sk-activity">
-        <div>
-          <h3>Gold Prize</h3>
-          <p>World Invention Creativity Olympic (WICO), International Competition.</p>
-        </div>
-        <div class="sk-activity-meta">
-          <span>2017</span>
-        </div>
-      </article>
+          <article class="sk-activity">
+            <div>
+              <h3>Gold Prize</h3>
+              <p>World Invention Creativity Olympic (WICO), International Competition.</p>
+            </div>
+            <div class="sk-activity-meta">
+              <span>2017</span>
+            </div>
+          </article>
 
-      <article class="sk-activity">
-        <div>
-          <h3>The Minister's Award <span class="sk-award-badge">National Prize</span></h3>
-          <p>Korean Youth Invention Idea Contest, Ministry of Science and ICT, Republic of Korea.</p>
-        </div>
-        <div class="sk-activity-meta">
-          <span>2017</span>
-        </div>
-      </article>
+          <article class="sk-activity">
+            <div>
+              <h3>The Minister's Award <span class="sk-award-badge">National Prize</span></h3>
+              <p>Korean Youth Invention Idea Contest, Ministry of Science and ICT, Republic of Korea.</p>
+            </div>
+            <div class="sk-activity-meta">
+              <span>2017</span>
+            </div>
+          </article>
 
-      <article class="sk-activity">
-        <div>
-          <h3>Silver Prize</h3>
-          <p>Youth Science Debate Competition, National Competition.</p>
+          <article class="sk-activity">
+            <div>
+              <h3>Silver Prize</h3>
+              <p>Youth Science Debate Competition, National Competition.</p>
+            </div>
+            <div class="sk-activity-meta">
+              <span>2015</span>
+            </div>
+          </article>
         </div>
-        <div class="sk-activity-meta">
-          <span>2015</span>
-        </div>
-      </article>
+      </details>
     </div>
   </section>
 
