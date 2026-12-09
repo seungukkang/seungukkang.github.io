@@ -115,7 +115,7 @@ include-in-header:
               <h4 class="sk-entry-subheading">Neural Free-Energy Estimation for Molecular Ensembles</h4>
             </summary>
             <ul class="sk-entry-bullets">
-              <li>Developing a free-energy estimation framework that uses a stochastic-interpolant model to propose transport paths between a harmonic reference and molecular Boltzmann distributions, with free-energy differences estimated from endpoint densities and forward–reverse path probabilities using Bennett acceptance ratio (BAR).</li>
+              <li>Developing a free-energy estimator that accounts for full conformational ensembles far more efficiently than molecular dynamics sampling, using forward–reverse path reweighting to keep estimates physically consistent even when the underlying generative model is imperfect.</li>
               <li>Adapted and retrained DiTMC for Boltzmann-weighted ensemble generation and built the main inference pipeline, including transport kernels, work calculations, reverse-start sampling, BAR estimation, and diagnostic analyses.</li>
             </ul>
           </details>
