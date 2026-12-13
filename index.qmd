@@ -116,7 +116,7 @@ include-in-header:
             </summary>
             <ul class="sk-entry-bullets">
               <li>Developing a free energy estimator that accounts for full conformational ensembles far more efficiently than molecular dynamics sampling, using forward–reverse path reweighting to keep estimates physically consistent even when the underlying generative model is imperfect.</li>
-              <li>Adapted and retrained DiTMC for Boltzmann-weighted ensemble generation and built the main inference pipeline, including transport kernels, work calculations, reverse-start sampling, BAR estimation, and diagnostic analyses.</li>
+              <li>Adapted and retrained a stochastic interpolant molecular conformer generator (DiTMC) for Boltzmann-weighted ensemble generation, and built the main inference pipeline, from path sampling to free energy estimation and diagnostics.</li>
             </ul>
           </details>
           <details class="sk-project">
