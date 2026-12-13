@@ -906,7 +906,7 @@ body.quarto-dark,
     font-style: italic;
   }
 
-  &:hover {
+  &:is(a):hover {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
