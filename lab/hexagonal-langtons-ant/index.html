@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hexagonal Langton's Ant</title>
+<style>
+  html { color-scheme: light; background: #f8f7f4; }
+  body { margin: 0; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100dvh; cursor: crosshair; touch-action: none; }
+  footer { position: fixed; inset: auto auto 1rem 1rem; padding: 0 .25rem; background: #f8f7f4; color: #555; font: 13px system-ui, sans-serif; pointer-events: none; }
+  button { background: none; border: 0; padding: .25rem; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; pointer-events: auto; }
+  dialog { box-sizing: border-box; width: min(22rem, calc(100% - 2rem)); padding: 1.5rem; border: 1px solid #111; background: #fff; color: #111; font: 14px system-ui, sans-serif; text-align: center; }
+  dialog::backdrop { background: rgb(0 0 0 / 15%); }
+  dialog h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  dialog p { margin: .75rem 0 1rem; line-height: 1.6; }
+  dialog fieldset { min-width: 0; margin: 0 0 .75rem; padding: .6rem 0 0; border: 0; border-top: 1px solid #bbb; }
+  dialog legend { margin: 0 auto; padding: 0 .5rem; }
+  dialog label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: .35rem 0; text-align: left; }
+  dialog input { width: 4rem; border: 1px solid #888; padding: .2rem .35rem; background: #fff; color: inherit; font: inherit; }
+  dialog .close { position: absolute; top: .4rem; right: .4rem; width: 1.75rem; height: 1.75rem; padding: 0; color: #999; font-size: 20px; line-height: 1; text-decoration: none; }
+  dialog .close:hover { color: #111; }
+  dialog :focus-visible { outline: 1px solid #111; outline-offset: 2px; }
+</style>
+<canvas aria-label="Langton’s ants on a hexagonal grid"></canvas>
+<footer>
+  Click or tap to add an ant · <button id="pause" type="button" title="Space" aria-keyshortcuts="Space">Pause</button>
+  · <button id="clear" type="button" title="Esc">Clear</button>
+  · <button id="open-settings" type="button" title="⇧⌘↵" aria-keyshortcuts="Shift+Meta+Enter">Settings</button>
+</footer>
+<dialog id="settings" aria-labelledby="settings-title">
+  <button class="close" type="button" aria-label="Close settings" title="Close">×</button>
+  <h1 id="settings-title">Hexagonal Langton's Ant</h1>
+  <p>Turn right 60° on white.<br>Turn left 60° on black.<br>Flip the tile and move one step.</p>
+  <form method="dialog">
+    <fieldset>
+      <legend>Settings</legend>
+      <label>Steps per second <input id="steps" type="number" min="1" max="120" step="1" required autofocus></label>
+      <label>Tile spacing (px) <input id="spacing" type="number" min="5" max="24" step="1" required></label>
+    </fieldset>
+    <button type="submit">Apply</button>
+  </form>
+</dialog>
+<script>
+  const canvas = document.querySelector('canvas');
+  const context = canvas.getContext('2d');
+  const pauseButton = document.querySelector('#pause');
+  const settings = document.querySelector('#settings');
+  const stepsInput = document.querySelector('#steps');
+  const spacingInput = document.querySelector('#spacing');
+  const rowRatio = Math.sqrt(3) / 2;
+  const turn = Math.PI / 3;
+  // Axial directions in clockwise order, starting east.
+  const directions = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];
+  const radius = 1 / Math.sqrt(3);
+  const corners = directions.map((_, i) => {
+    const angle = turn * (i + 0.5);
+    return [radius * Math.cos(angle), radius * Math.sin(angle)];
+  });
+  const black = new Map();
+  const ants = [];
+  let stepsPerSecond = 30;
+  let spacing = 9;
+  let originX, originY, timer;
+  let paused = false;
+
+  function resize() {
+    const scale = window.devicePixelRatio || 1;
+    canvas.width = Math.round(canvas.clientWidth * scale);
+    canvas.height = Math.round(canvas.clientHeight * scale);
+    context.scale(scale, scale);
+    draw();
+  }
+
+  function center(q, r) {
+    return [originX + spacing * (q + r / 2), originY + spacing * rowRatio * r];
+  }
+
+  function cellAt(x, y) {
+    const topRow = Math.floor((y - originY) / (spacing * rowRatio));
+    let nearest, distance = Infinity;
+    for (const r of [topRow, topRow + 1]) {
+      const q = Math.round((x - originX) / spacing - r / 2);
+      const [cx, cy] = center(q, r);
+      const squaredDistance = (x - cx) ** 2 + (y - cy) ** 2;
+      if (squaredDistance < distance) {
+        nearest = { q, r };
+        distance = squaredDistance;
+      }
+    }
+    return nearest;
+  }
+
+  function traceHex(q, r) {
+    const [x, y] = center(q, r);
+    context.moveTo(x + corners[0][0] * spacing, y + corners[0][1] * spacing);
+    for (let i = 1; i < corners.length; i++) context.lineTo(x + corners[i][0] * spacing, y + corners[i][1] * spacing);
+    context.closePath();
+  }
+
+  function traceOutline(q, r, headings) {
+    const [x, y] = center(q, r);
+    const inset = 0.83 * spacing;
+    const first = headings.values().next().value;
+
+    // Side h faces heading h and runs from corner h - 1 to corner h.
+    function edgePoint(side, fraction) {
+      const [ax, ay] = corners[(side + 5) % 6];
+      const [bx, by] = corners[side];
+      return [x + inset * (ax + fraction * (bx - ax)), y + inset * (ay + fraction * (by - ay))];
+    }
+
+    context.moveTo(...edgePoint(first, 0.75));
+    context.lineTo(...edgePoint(first, 1));
+    for (let offset = 1; offset < 6; offset++) {
+      const side = (first + offset) % 6;
+      if (headings.has(side)) {
+        context.lineTo(...edgePoint(side, 0.25));
+        context.moveTo(...edgePoint(side, 0.75));
+      }
+      context.lineTo(...edgePoint(side, 1));
+    }
+    context.lineTo(...edgePoint(first, 0.25));
+  }
+
+  function draw() {
+    context.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+    if (!ants.length) return;
+    context.fillStyle = '#151514';
+    context.beginPath();
+    for (const [q, r] of black.values()) traceHex(q, r);
+    context.fill();
+
+    const occupied = new Map();
+    for (const { q, r, heading } of ants) {
+      const tile = `${q},${r}`;
+      if (!occupied.has(tile)) occupied.set(tile, { q, r, headings: new Set() });
+      occupied.get(tile).headings.add(heading);
+    }
+
+    context.lineWidth = 1.1 * spacing / 9;
+    for (const [tile, { q, r, headings }] of occupied) {
+      context.strokeStyle = black.has(tile) ? '#fff' : '#151514';
+      context.beginPath();
+      traceOutline(q, r, headings);
+      context.stroke();
+    }
+  }
+
+  function step() {
+    // Each ant sees the flips made by any ants placed before it.
+    for (const ant of ants) {
+      const tile = `${ant.q},${ant.r}`;
+      const wasBlack = black.has(tile);
+      ant.heading = (ant.heading + (wasBlack ? -1 : 1) + 6) % 6;
+      if (wasBlack) black.delete(tile);
+      else black.set(tile, [ant.q, ant.r]);
+      const [dq, dr] = directions[ant.heading];
+      ant.q += dq;
+      ant.r += dr;
+    }
+    draw();
+  }
+
+  function updateTimer() {
+    clearInterval(timer);
+    if (!paused && ants.length) timer = setInterval(step, 1000 / stepsPerSecond);
+  }
+
+  function togglePause() {
+    paused = !paused;
+    pauseButton.textContent = paused ? 'Play' : 'Pause';
+    updateTimer();
+  }
+
+  canvas.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    const { offsetX: x, offsetY: y } = event;
+    const firstAnt = !ants.length;
+    if (firstAnt) {
+      originX = x;
+      originY = y;
+    }
+    ants.push({ ...cellAt(x, y), heading: 0 });
+    if (firstAnt) updateTimer();
+    draw();
+  });
+
+  function clear() {
+    black.clear();
+    ants.length = 0;
+    updateTimer();
+    draw();
+  }
+
+  // The browser writes its own validation messages in the visitor's UI
+  // language; replace them with one English message per field.
+  function checkInput(input) {
+    input.setCustomValidity('');
+    if (!input.validity.valid) {
+      input.setCustomValidity(`Enter a whole number from ${input.min} to ${input.max}.`);
+    }
+  }
+
+  for (const input of [stepsInput, spacingInput]) {
+    input.addEventListener('input', () => checkInput(input));
+  }
+
+  function openSettings() {
+    stepsInput.value = stepsPerSecond;
+    spacingInput.value = spacing;
+    checkInput(stepsInput);
+    checkInput(spacingInput);
+    settings.showModal();
+  }
+
+  pauseButton.addEventListener('click', togglePause);
+  document.querySelector('#clear').addEventListener('click', clear);
+  document.querySelector('#open-settings').addEventListener('click', openSettings);
+  // Close without applying anything, whatever the fields hold.
+  settings.querySelector('.close').addEventListener('click', () => settings.close());
+  settings.querySelector('form').addEventListener('submit', () => {
+    stepsPerSecond = stepsInput.valueAsNumber;
+    spacing = spacingInput.valueAsNumber;
+    updateTimer();
+    draw();
+  });
+  window.addEventListener('keydown', event => {
+    if (event.metaKey && event.shiftKey && event.key === 'Enter') {
+      event.preventDefault();
+      if (event.repeat) return;
+      if (settings.open) settings.close();
+      else openSettings();
+      return;
+    }
+    if (settings.open) return;
+    if (event.key === 'Escape') clear();
+    if (event.code !== 'Space') return;
+    event.preventDefault();
+    if (!event.repeat) togglePause();
+  });
+  window.addEventListener('resize', resize);
+  resize();
+</script>
+</html>

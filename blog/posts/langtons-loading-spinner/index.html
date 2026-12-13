@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Seunguk Kang">
+<meta name="description" content="A loading spinner made from Langton’s ants.">
+
+<title>Langton’s Loading Spinner – Seunguk Kang</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-30e6299cfc54c99e6d12455ecc93afb7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-4afeb8db88ad932d358c21de0c12e9f3.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-30e6299cfc54c99e6d12455ecc93afb7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-0caf75b590f820eff216e74e934b2bb6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-31f3084618fad5eac53196e44af1adde.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-0caf75b590f820eff216e74e934b2bb6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+  // Navbar "About <-> Blog" transition.
+  // A click on an internal link remembers which side (cv | blog) we left from.
+  // If the next page is on the other side, it first paints the navbar in the
+  // previous state (html.sk-nav-from-*), then drops that class so CSS animates.
+  (function () {
+    var KEY = 'sk-nav-from';
+    var side = function () { return /\/blog\//.test(location.pathname) ? 'blog' : 'cv'; };
+    var root = document.documentElement;
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+      sessionStorage.removeItem(KEY);
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (saved && Date.now() - saved.t < 10000 && saved.side !== side() && !reduce) {
+        var from = 'sk-nav-from-' + saved.side;
+        root.classList.add(from);
+        document.addEventListener('DOMContentLoaded', function () {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () { root.classList.remove(from); });
+          });
+        });
+      }
+    } catch (e) {}
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[href]');
+      if (!link || link.target === '_blank' || link.origin !== location.origin) return;
+      try { sessionStorage.setItem(KEY, JSON.stringify({ side: side(), t: Date.now() })); } catch (e) {}
+    });
+  })();
+</script>
+
+
+<meta property="og:title" content="Langton’s Loading Spinner – Seunguk Kang">
+<meta property="og:description" content="A loading spinner made from Langton’s ants.">
+<meta property="og:image" content="https://seungukkang.github.io/blog/posts/langtons-loading-spinner/figures/Social-Card.png">
+<meta property="og:site_name" content="Seunguk Kang">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+</head>
+
+<body class="nav-fixed sk-blog sk-post fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Seunguk Kang</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html#education"> 
+<span class="menu-text">Education</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html#research-experiences"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html#publications"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html#selected-presentations"> 
+<span class="menu-text">Presentations</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html#honors-and-awards"> 
+<span class="menu-text">Awards</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html#extra-activities"> 
+<span class="menu-text">Activities</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../blog/index.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../blog/notes/index.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../blog/thoughts/index.html"> 
+<span class="menu-text">Thoughts</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Langton’s Loading Spinner</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Notes</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    A loading spinner made from Langton’s ants.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Seunguk Kang </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">Dec 13, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>I made something fun today.</p>
+<p><img src="figures/Spinner-26-Rounds.gif" class="img-fluid" alt="Langton’s Loading Spinner" width="108"></p>
+<p><img src="figures/Spinner-28-Rounds.gif" class="img-fluid" alt="A larger spinner with a 28-round loop" width="108"></p>
+<p>It looks like a dizzy chaotic loading spinner, but it’s actually two ants traveling.</p>
+<hr>
+<p>You’ve probably heard of <strong>Langton’s ant</strong> (Langton, 1986).</p>
+<p>Simple rules:</p>
+<ul>
+<li>If the ant is on a white square, it turns 90° to the right.</li>
+<li>If it’s on a black square, it turns 90° to the left.</li>
+<li>Either way, it flips the color of the square it’s on and takes one step forward.</li>
+</ul>
+<div id="fig-square-rules" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Langton’s ant rules on a square grid" loading="lazy">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-square-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/Square-Grid-Rules.png" class="img-fluid figure-img" loading="lazy" alt="Langton’s ant rules on a square grid" width="397">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-square-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Langton’s ant rules on a square grid.
+</figcaption>
+</figure>
+</div>
+<p>Start with a white board and the ant wanders around for a while. Then, out of nowhere, it gets into a groove, repeating the same moves and leaving a trail in one direction. This is known as a <strong>highway</strong>.</p>
+<div id="fig-highway" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Langton’s ant building a highway" loading="lazy">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-highway-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/Highway.gif" class="img-fluid figure-img" loading="lazy" alt="Langton’s ant building a highway" width="456">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-highway-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: After about 10,000 steps, the ant settles into a highway.
+</figcaption>
+</figure>
+</div>
+<p>I love that rules this simple can pull off such unexpected structure. So cool.</p>
+<hr>
+<p>What if I put the ant on a <strong>hexagonal grid</strong>? Turns out people had already looked into that :(. I skimmed a paper about the equivalent walk on a honeycomb lattice: <a href="https://arxiv.org/abs/1404.3629">Webb and Cohen (2014)</a>.</p>
+<p>Their ant (the paper calls it a “particle,” but I’ll stick with “ant” here) walks along the edges of a honeycomb, while mine hops between hexagonal tiles. Same walk, though: one ant can only ever reach two-thirds of the tiles, and joining the centers of those tiles gives exactly their honeycomb (<a href="#fig-honeycomb" class="quarto-xref">Figure&nbsp;3</a>).</p>
+<div id="fig-honeycomb" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Hexagonal tiles with the centers of the visitable tiles joined into a honeycomb lattice; every third tile is shaded as never visited, and arrows show the ant's first six moves looping around one of them" loading="lazy">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-honeycomb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/Honeycomb-Lattice.png" class="img-fluid figure-img" loading="lazy" alt="Hexagonal tiles with the centers of the visitable tiles joined into a honeycomb lattice; every third tile is shaded as never visited, and arrows show the ant's first six moves looping around one of them" width="650">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-honeycomb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The same walk on a honeycomb lattice. The shaded tiles are never visited.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>The rules.</strong>
+<ul>
+<li>Turn 60° right on a white tile or 60° left on a black one.</li>
+<li>Then flip the tile’s color and move one tile forward.</li>
+<li>(In the paper, each site holds a “right” or “left” scatterer that flips after the ant passes; here that’s a white or black tile.)</li>
+</ul></li>
+<li><strong>The ant returns after its first six moves.</strong>
+<ul>
+<li>The ant turns right on each of its first six moves, tracing a little hexagon. When it gets back, the starting tile is black, so it turns left on its next move. The next loop takes 18 moves. The first four returns are at steps <strong>6, 24, 30, and 72</strong>. <a href="https://oeis.org/A275302">OEIS A275302</a></li>
+</ul></li>
+<li><strong>It keeps coming back.</strong>
+<ul>
+<li>On an all-white board, the ant returns to its starting tile infinitely often. Between consecutive returns, it traces a mirror-symmetric loop without revisiting any other tile. (Theorem 3.2, the Cyclic Decomposition Theorem, in the paper.)</li>
+</ul></li>
+<li><strong>How far can it go?</strong>
+<ul>
+<li>The ant returns to its starting tile infinitely often, with a mirror-symmetric pattern, but does the pattern keep growing without limit?
+<ul>
+<li>Webb and Cohen conjectured that it does: the ant eventually travels arbitrarily far from its starting tile. They call the combination of these two behaviors (returning infinitely often &amp; traveling arbitrarily far from its starting tile) <em>pulsating motion</em>.</li>
+</ul></li>
+</ul></li>
+</ul>
+<hr>
+<p>That got me wondering. <strong><em>What if I added a second ant to tag along and erase the first ant’s trail?</em></strong> Think of going over an old line with a dry-erase marker that’s running out of ink (which is super annoying). Maybe the two ants could keep moving in a loop within a finite patch of the board?</p>
+<p>So I built a little simulator. Drop a few ants onto the grid, mess with the speed, and see what they get up to.</p>
+<figure class="sk-embed figure">
+  <iframe src="../../../lab/hexagonal-langtons-ant/index.html" title="Hexagonal Langton’s ant simulator" loading="lazy"></iframe>
+  <figcaption><a href="../../../lab/hexagonal-langtons-ant/index.html" target="_blank" rel="noopener">Open the simulator in a new tab ↗</a></figcaption>
+</figure>
+<p>The simulator uses the same rules: turn 60° right on a white tile or 60° left on a black one, flip the tile, and step forward.</p>
+<p>Each ant is drawn as an outline inside the tile it’s standing on, and the gap in the outline shows which way it’s facing (<a href="#fig-hex-rules" class="quarto-xref">Figure&nbsp;4</a>). Click anywhere to drop an ant!</p>
+<div id="fig-hex-rules" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Hexagonal ant rules, drawn in the simulator’s style" loading="lazy">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hex-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/Hexagonal-Rules.png" class="img-fluid figure-img" loading="lazy" alt="Hexagonal ant rules, drawn in the simulator’s style" width="650">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hex-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Our ant and its rules. Left: one ant, up close. Right: one step on a white tile and on a black tile.
+</figcaption>
+</figure>
+</div>
+<p>A single ant kept coming back to the starting tile, leaving a mirror-symmetric trace. Here’s what the board looks like at the first nine returns:</p>
+<div id="fig-nine-returns" class="quarto-float quarto-figure quarto-figure-center anchored" alt="First nine returns of a single ant on a hexagonal grid" loading="lazy">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nine-returns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/First-Nine-Returns.png" class="img-fluid figure-img" loading="lazy" alt="First nine returns of a single ant on a hexagonal grid" width="650">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nine-returns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: A single ant on a hexagonal grid at its first nine returns to the starting tile.
+</figcaption>
+</figure>
+</div>
+<p>and with a few ants at once: Absolute chaos.</p>
+<div id="fig-chaos" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Several ants at once: Absolute chaos" loading="lazy">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-chaos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/Several-Ants.gif" class="img-fluid figure-img" loading="lazy" alt="Several ants at once: Absolute chaos" width="520">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chaos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Several ants at once.
+</figcaption>
+</figure>
+</div>
+<hr>
+<p>Anyway, back to the point. Could two ants erase each other’s trails and keep looping around the same finite patch of the board? I already made a simulator, so I just started clicking the same tile with different time gaps. And got this:</p>
+<div id="fig-spinner-simulator" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The spinner in the simulator" loading="lazy">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spinner-simulator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/Spinner-In-Simulator.gif" class="img-fluid figure-img" loading="lazy" alt="The spinner in the simulator" width="400">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spinner-simulator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Two ants looping in the simulator.
+</figcaption>
+</figure>
+</div>
+<p>… Looks like a loading spinner to me. I’m calling it <strong>Langton’s Loading Spinner</strong>. I think I should use this as an actual loading spinner for my website or smth.</p>
+<p>To get this loop on your monitor, start with an empty board and let the first ant take <strong>three steps</strong>. Drop the second ant on the starting tile before the first one takes step four. It’s easier if you slow the simulator down, but it’s not that hard even at a fast speed. I’ll call the gap between the two ants the <strong>head start</strong>.</p>
+<p>I went through the loop one round at a time:</p>
+<div id="fig-rounds" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rounds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="fig-rounds-black" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The 26-round loop, round by round" loading="lazy">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-rounds-black-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/Round-By-Round.png" class="img-fluid figure-img" loading="lazy" data-ref-parent="fig-rounds" alt="The 26-round loop, round by round">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-rounds-black-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Round by round.
+</figcaption>
+</figure>
+</div>
+<div id="fig-rounds-colored" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The 26-round loop, tiles colored by ant" loading="lazy">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-rounds-colored-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/Round-By-Round-Colored.png" class="img-fluid figure-img" loading="lazy" data-ref-parent="fig-rounds" alt="The 26-round loop, tiles colored by ant">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-rounds-colored-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Tiles colored by the ant that flipped them (blue: first ant, orange: second).
+</figcaption>
+</figure>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rounds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: The 26-round loop from a 3-step head start.
+</figcaption>
+</figure>
+</div>
+<p>The blue ant moves first in each round, and the orange ant goes right after it. Frame 0 is the moment the second ant joins.</p>
+<p>Compare frames 0 and 13. The black tiles and both ants’ positions and headings are all rotated by <strong>180°</strong>. The rules work the same way after a half-turn, so the next 13 rounds play out as a rotated copy of the first 13. Two half-turns bring the whole state back at round <strong>26</strong>. The entire loop fits on <strong>16 tiles</strong>.</p>
+<hr>
+<p><strong>Are there more spinners?</strong></p>
+<p>Yes. I checked head starts from 0 to 128 steps. With 56 of those timings, the board and both ants came back to the same state within 100,000 rounds. The loops I found ran from 20 to 140 rounds.</p>
+<div id="fig-spinner-gallery" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spinner-gallery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><img src="figures/Gallery-Loop-020-Rounds.gif" class="img-fluid figure-img" loading="lazy" alt="Spinners with a 20-round loop" width="474"></p>
+<p><img src="figures/Gallery-Loop-024-Rounds.gif" class="img-fluid figure-img" loading="lazy" alt="Spinners with a 24-round loop" width="474"></p>
+<p><img src="figures/Gallery-Loop-026-Rounds.gif" class="img-fluid figure-img" loading="lazy" alt="Spinners with a 26-round loop" width="474"></p>
+<p><img src="figures/Gallery-Loop-028-Rounds.gif" class="img-fluid figure-img" loading="lazy" alt="Spinners with a 28-round loop" width="474"></p>
+<p><img src="figures/Gallery-Loop-044-Rounds.gif" class="img-fluid figure-img" loading="lazy" alt="Spinners with a 44-round loop" width="237"></p>
+<p><img src="figures/Gallery-Loop-048-Rounds.gif" class="img-fluid figure-img" loading="lazy" alt="Spinners with a 48-round loop" width="237"></p>
+<p><img src="figures/Gallery-Loop-064-Rounds.gif" class="img-fluid figure-img" loading="lazy" alt="Spinners with a 64-round loop" width="474"></p>
+<p><img src="figures/Gallery-Loop-088-Rounds.gif" class="img-fluid figure-img" loading="lazy" alt="Spinners with an 88-round loop" width="237"></p>
+<p><img src="figures/Gallery-Loop-136-Rounds.gif" class="img-fluid figure-img" loading="lazy" alt="Spinners with a 136-round loop" width="237"></p>
+<p><img src="figures/Gallery-Loop-140-Rounds.gif" class="img-fluid figure-img" loading="lazy" alt="Spinners with a 140-round loop" width="237"></p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spinner-gallery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Spinners found for head starts from 0 to 128 steps, grouped by loop length (20 to 140 rounds).
+</figcaption>
+</figure>
+</div>
+<p>So, those two spinners at the very top of this post? The first was the 3-step one we just walked through (26 rounds), and the second came from a 56-step head start and loops every 28 rounds.</p>
+<hr>
+<p>Poking at just one spinner turned up that neat half-turn symmetry, and I suspect there are plenty more patterns like it hiding in these ants. A few questions I’d love to dig into:</p>
+<ul>
+<li>What’s the smallest set of black tiles that traps a single ant in a finite loop?</li>
+<li>Why do the head starts come in pairs (2 &amp; 3, 8 &amp; 9, 12 &amp; 13, …; see <a href="#fig-spinner-gallery" class="quarto-xref">Figure&nbsp;9</a>)? It looks simple, but it might be a good way into the general rules behind these loops.</li>
+<li>So far, I’ve only dropped both ants on the same tile, with a time gap between them. What kinds of patterns show up when the second ant starts on a different tile?</li>
+</ul>
+<p>Questions aside, though, I just think it’s wonderful that rules this simple can make something as fun as this spinner :)</p>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>Langton, C. G. (1986). Studying artificial life with cellular automata. <em>Physica D: Nonlinear Phenomena</em>, 22(1–3), 120–149. <a href="https://doi.org/10.1016/0167-2789(86)90237-X">doi:10.1016/0167-2789(86)90237-X</a></li>
+<li>Webb, B., &amp; Cohen, E. G. D. (2014). Self-avoiding modes of motion in a deterministic Lorentz lattice gas. <em>Journal of Physics A: Mathematical and Theoretical</em>, 47(31), 315202. <a href="https://doi.org/10.1088/1751-8113/47/31/315202">doi:10.1088/1751-8113/47/31/315202</a> · <a href="https://arxiv.org/abs/1404.3629">arXiv:1404.3629</a></li>
+<li>OEIS Foundation. A275302: Iterations at which Langton’s Ant living on triangular tiling passes through the origin. <em>The On-Line Encyclopedia of Integer Sequences</em>. <a href="https://oeis.org/A275302">oeis.org/A275302</a></li>
+</ol>
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@online{kang2026,
+  author = {Kang, Seunguk},
+  title = {Langton’s {Loading} {Spinner}},
+  date = {2026-12-13},
+  url = {https://seungukkang.github.io/blog/posts/langtons-loading-spinner/},
+  langid = {en}
+}
+</code></pre><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div><div class="quarto-appendix-secondary-label">Cite as:</div><div id="ref-kang2026" class="csl-entry quarto-appendix-citeas" role="listitem">
+Kang, Seunguk. 2026. <span>“Langton’s Loading Spinner.”</span> December
+13. <a href="https://seungukkang.github.io/blog/posts/langtons-loading-spinner/">https://seungukkang.github.io/blog/posts/langtons-loading-spinner/</a>.
+</div></div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/seungukkang\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Seunguk Kang · Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>
+  // Turn the post's category into a "← Notes" link above the
+  // title and highlight that category in the navbar.
+  (function () {
+    var header = document.querySelector('#title-block-header');
+    var category = header && header.querySelector('.quarto-category');
+    if (!category) return;
+    var name = category.textContent.trim();
+    var slug = name.toLowerCase();
+    document.body.classList.add('sk-cat-' + slug);
+    // Reuse the navbar's own link to this category: Quarto already resolved
+    // its path, so it works however the post URL was opened.
+    var navLink = Array.prototype.find.call(
+      document.querySelectorAll('.navbar-nav .nav-link'),
+      function (a) { return a.textContent.trim() === name; }
+    );
+    var back = document.createElement('a');
+    back.className = 'sk-post-back';
+    back.href = navLink ? navLink.getAttribute('href') : '../../' + slug + '/index.html';
+    back.textContent = '← ' + name;
+    header.insertBefore(back, header.firstChild);
+
+    // Closing line shared by every post, right after References
+    // (or before the Reuse / Citation appendix if a post has no references).
+    var closing = document.createElement('div');
+    closing.className = 'sk-post-end';
+    closing.innerHTML = '<p>If anything here sparked an idea or a question, I’d love to hear it.<br>' +
+      'Reach out by email or LinkedIn!</p>';
+    var refs = document.querySelector('main.content section#references');
+    var appendix = document.querySelector('#quarto-appendix');
+    if (refs) refs.after(closing);
+    else if (appendix) appendix.before(closing);
+    else document.querySelector('main.content').appendChild(closing);
+
+    // "← All Notes" as the last thing on the page, below Reuse / Citation.
+    var main = document.querySelector('main.content');
+    if (main) {
+      var all = document.createElement('a');
+      all.className = 'sk-post-back';
+      all.href = back.href;
+      all.textContent = '← All ' + name;
+      var wrap = document.createElement('p');
+      wrap.className = 'sk-post-end-back';
+      wrap.appendChild(all);
+      main.appendChild(wrap);
+    }
+  })();
+
+  // Spell out what the license means next to "CC BY 4.0".
+  (function () {
+    var license = document.querySelector('#quarto-reuse a[rel="license"]');
+    if (license) license.insertAdjacentText('afterend', ' — free to reuse with attribution.');
+  })();
+
+  // Citation: collapsed by default, opens on click.
+  (function () {
+    var section = document.querySelector('#quarto-citation');
+    var heading = section && section.querySelector('.quarto-appendix-heading');
+    if (!heading) return;
+    var details = document.createElement('details');
+    details.className = 'sk-citation';
+    var summary = document.createElement('summary');
+    summary.textContent = heading.textContent.trim();
+    details.appendChild(summary);
+    while (heading.nextSibling) details.appendChild(heading.nextSibling);
+    heading.replaceWith(details);
+  })();
+
+  // Caption labels: Quarto writes "Figure 1: ..." (its "." delimiter comes out
+  // doubled); show them as a bold "Figure 1." instead.
+  document.querySelectorAll('.quarto-float-caption').forEach(function (caption) {
+    var text = caption.firstChild;
+    if (!text || text.nodeType !== Node.TEXT_NODE) return;
+    var match = text.data.match(/^(\s*)(Figure|Table)\u00a0(\d+):\s*/);
+    if (!match) return;
+    var label = document.createElement('strong');
+    label.className = 'sk-caption-label';
+    label.textContent = match[2] + '\u00a0' + match[3] + '.';
+    text.data = ' ' + text.data.slice(match[0].length);
+    caption.insertBefore(label, text);
+  });
+</script>
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

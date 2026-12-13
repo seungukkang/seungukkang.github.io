@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-30e6299cfc54c99e6d12455ecc93afb7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-252d31c0a0ddce563691049f6afa4423.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8c9bb74bc0fcf9d06a7c9d99373316a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-252d31c0a0ddce563691049f6afa4423.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0caf75b590f820eff216e74e934b2bb6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-31f3084618fad5eac53196e44af1adde.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-0caf75b590f820eff216e74e934b2bb6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -81,8 +81,46 @@ ul.task-list li input[type="checkbox"] {
 <style>html{ scroll-behavior: smooth; }</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+  // Navbar "About <-> Blog" transition.
+  // A click on an internal link remembers which side (cv | blog) we left from.
+  // If the next page is on the other side, it first paints the navbar in the
+  // previous state (html.sk-nav-from-*), then drops that class so CSS animates.
+  (function () {
+    var KEY = 'sk-nav-from';
+    var side = function () { return /\/blog\//.test(location.pathname) ? 'blog' : 'cv'; };
+    var root = document.documentElement;
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+      sessionStorage.removeItem(KEY);
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (saved && Date.now() - saved.t < 10000 && saved.side !== side() && !reduce) {
+        var from = 'sk-nav-from-' + saved.side;
+        root.classList.add(from);
+        document.addEventListener('DOMContentLoaded', function () {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () { root.classList.remove(from); });
+          });
+        });
+      }
+    } catch (e) {}
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[href]');
+      if (!link || link.target === '_blank' || link.origin !== location.origin) return;
+      try { sessionStorage.setItem(KEY, JSON.stringify({ side: side(), t: Date.now() })); } catch (e) {}
+    });
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 
 
+<meta property="og:title" content="About – Seunguk Kang">
+<meta property="og:image" content="https://seungukkang.github.io/assets/img/Profile.jpg">
+<meta property="og:site_name" content="Seunguk Kang">
+<meta property="og:image:alt" content="Seunguk Kang">
+<meta property="og:image:height" content="1116">
+<meta property="og:image:width" content="1116">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -299,6 +337,18 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./index.html#extra-activities"> 
 <span class="menu-text">Activities</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./blog/index.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./blog/notes/index.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./blog/thoughts/index.html"> 
+<span class="menu-text">Thoughts</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -442,7 +492,7 @@ ul.task-list li input[type="checkbox"] {
             </summary>
             <ul class="sk-entry-bullets">
               <li>Developing a free energy estimator that accounts for full conformational ensembles far more efficiently than molecular dynamics sampling, using forward–reverse path reweighting to keep estimates physically consistent even when the underlying generative model is imperfect.</li>
-              <li>Adapted and retrained DiTMC for Boltzmann-weighted ensemble generation and built the main inference pipeline, including transport kernels, work calculations, reverse-start sampling, BAR estimation, and diagnostic analyses.</li>
+              <li>Adapted and retrained a stochastic interpolant molecular conformer generator (DiTMC) for Boltzmann-weighted ensemble generation, and built the main inference pipeline, from path sampling to free energy estimation and diagnostics.</li>
             </ul>
           </details>
           <details class="sk-project">

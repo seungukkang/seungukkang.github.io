@@ -1,7 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://seungukkang.github.io/blog/thoughts/index.html</loc>
+    <lastmod>2026-12-13T08:19:52.678Z</lastmod>
+  </url>
+  <url>
+    <loc>https://seungukkang.github.io/blog/index.html</loc>
+    <lastmod>2026-12-13T08:19:52.655Z</lastmod>
+  </url>
+  <url>
     <loc>https://seungukkang.github.io/index.html</loc>
-    <lastmod>2026-12-09T10:15:53.664Z</lastmod>
+    <lastmod>2026-12-13T08:19:52.678Z</lastmod>
+  </url>
+  <url>
+    <loc>https://seungukkang.github.io/blog/notes/index.html</loc>
+    <lastmod>2026-12-13T08:19:52.655Z</lastmod>
+  </url>
+  <url>
+    <loc>https://seungukkang.github.io/blog/posts/langtons-loading-spinner/index.html</loc>
+    <lastmod>2026-12-13T08:19:52.678Z</lastmod>
   </url>
 </urlset>
