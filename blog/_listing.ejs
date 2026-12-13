@@ -11,7 +11,10 @@
       <span class="sk-post-title"><%= item.title %></span>
       <% if (item.description) { %><span class="sk-post-desc"><%= item.description %></span><% } %>
     </span>
-    <span class="sk-post-date"><%= item.date %></span>
+    <span class="sk-post-date">
+      <%= item.date %>
+      <% if (item['reading-time']) { %><span class="sk-post-read"><%= item['reading-time'] %> read</span><% } %>
+    </span>
   </a>
 <% } %>
 </div>

@@ -1499,6 +1499,14 @@ body.sk-cat-thoughts .navbar .navbar-nav > .nav-item:nth-child(10) > .nav-link {
   font-size: 0.82rem;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+// Reading time under the date ("8 min read").
+.sk-post-read {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
 }
 
 /* ---------- Post page ---------- */
@@ -1831,6 +1839,7 @@ body.sk-post main.content p:has(> img:only-child) {
 
   .sk-post-date {
     align-self: start;
+    text-align: left;
   }
 
   body.sk-post #quarto-content.page-layout-article > main.content {
