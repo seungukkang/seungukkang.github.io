@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-30e6299cfc54c99e6d12455ecc93afb7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-80ff300f0d2dc6ad5130bbf88fba95f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-d3b03d571a9b2921674b9ce456fcf5d1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-80ff300f0d2dc6ad5130bbf88fba95f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-2d858793dd3725d730e61f20bc5980ff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-c32dc0f92e165e47472896b039d58e61.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-2d858793dd3725d730e61f20bc5980ff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -447,7 +447,7 @@ ul.task-list li input[type="checkbox"] {
 <li>If it’s on a black square, it turns 90° to the left.</li>
 <li>Either way, it flips the color of the square it’s on and takes one step forward.</li>
 </ul>
-<div id="fig-square-rules" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Langton’s ant rules on a square grid" loading="lazy">
+<div id="fig-square-rules" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="Langton’s ant rules on a square grid">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-square-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/Square-Grid-Rules.png" class="img-fluid figure-img" loading="lazy" alt="Langton’s ant rules on a square grid" width="397">
@@ -458,7 +458,7 @@ Figure&nbsp;1: Langton’s ant rules on a square grid.
 </figure>
 </div>
 <p>Start with a white board and the ant wanders around for a while. Then, out of nowhere, it gets into a groove, repeating the same moves and leaving a trail in one direction. This is known as a <strong>highway</strong>.</p>
-<div id="fig-highway" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Langton’s ant building a highway" loading="lazy">
+<div id="fig-highway" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="Langton’s ant building a highway">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-highway-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/Highway.gif" class="img-fluid figure-img" loading="lazy" alt="Langton’s ant building a highway" width="456">
@@ -472,7 +472,7 @@ Figure&nbsp;2: After about 10,000 steps, the ant settles into a highway.
 <hr>
 <p>What if I put the ant on a <strong>hexagonal grid</strong>? Turns out people had already looked into that :(. I skimmed a paper about the equivalent walk on a honeycomb lattice: <a href="https://arxiv.org/abs/1404.3629">Webb and Cohen (2014)</a>.</p>
 <p>Their ant (the paper calls it a “particle,” but I’ll stick with “ant” here) walks along the edges of a honeycomb, while mine hops between hexagonal tiles. Same walk, though: one ant can only ever reach two-thirds of the tiles, and joining the centers of those tiles gives exactly their honeycomb (<a href="#fig-honeycomb" class="quarto-xref">Figure&nbsp;3</a>).</p>
-<div id="fig-honeycomb" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Hexagonal tiles with the centers of the visitable tiles joined into a honeycomb lattice; every third tile is shaded as never visited, and arrows show the ant's first six moves looping around one of them" loading="lazy">
+<div id="fig-honeycomb" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="Hexagonal tiles with the centers of the visitable tiles joined into a honeycomb lattice; every third tile is shaded as never visited, and arrows show the ant's first six moves looping around one of them">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-honeycomb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/Honeycomb-Lattice.png" class="img-fluid figure-img" loading="lazy" alt="Hexagonal tiles with the centers of the visitable tiles joined into a honeycomb lattice; every third tile is shaded as never visited, and arrows show the ant's first six moves looping around one of them" width="650">
@@ -514,7 +514,7 @@ Figure&nbsp;3: The same walk on a honeycomb lattice. The shaded tiles are never 
 </figure>
 <p>The simulator uses the same rules: turn 60° right on a white tile or 60° left on a black one, flip the tile, and step forward.</p>
 <p>Each ant is drawn as an outline inside the tile it’s standing on, and the gap in the outline shows which way it’s facing (<a href="#fig-hex-rules" class="quarto-xref">Figure&nbsp;4</a>). Click anywhere to drop an ant!</p>
-<div id="fig-hex-rules" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Hexagonal ant rules, drawn in the simulator’s style" loading="lazy">
+<div id="fig-hex-rules" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="Hexagonal ant rules, drawn in the simulator’s style">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-hex-rules-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/Hexagonal-Rules.png" class="img-fluid figure-img" loading="lazy" alt="Hexagonal ant rules, drawn in the simulator’s style" width="650">
@@ -525,7 +525,7 @@ Figure&nbsp;4: Our ant and its rules. Left: one ant, up close. Right: one step o
 </figure>
 </div>
 <p>A single ant kept coming back to the starting tile, leaving a mirror-symmetric trace. Here’s what the board looks like at the first nine returns:</p>
-<div id="fig-nine-returns" class="quarto-float quarto-figure quarto-figure-center anchored" alt="First nine returns of a single ant on a hexagonal grid" loading="lazy">
+<div id="fig-nine-returns" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="First nine returns of a single ant on a hexagonal grid">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-nine-returns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/First-Nine-Returns.png" class="img-fluid figure-img" loading="lazy" alt="First nine returns of a single ant on a hexagonal grid" width="650">
@@ -536,7 +536,7 @@ Figure&nbsp;5: A single ant on a hexagonal grid at its first nine returns to the
 </figure>
 </div>
 <p>and with a few ants at once: Absolute chaos.</p>
-<div id="fig-chaos" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Several ants at once: Absolute chaos" loading="lazy">
+<div id="fig-chaos" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="Several ants at once: Absolute chaos">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-chaos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/Several-Ants.gif" class="img-fluid figure-img" loading="lazy" alt="Several ants at once: Absolute chaos" width="520">
@@ -548,7 +548,7 @@ Figure&nbsp;6: Several ants at once.
 </div>
 <hr>
 <p>Anyway, back to the point. Could two ants erase each other’s trails and keep looping around the same finite patch of the board? I already made a simulator, so I just started clicking the same tile with different time gaps. And got this:</p>
-<div id="fig-spinner-simulator" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The spinner in the simulator" loading="lazy">
+<div id="fig-spinner-simulator" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="The spinner in the simulator">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-spinner-simulator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/Spinner-In-Simulator.gif" class="img-fluid figure-img" loading="lazy" alt="The spinner in the simulator" width="400">
@@ -564,7 +564,7 @@ Figure&nbsp;7: Two ants looping in the simulator.
 <div id="fig-rounds" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rounds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="fig-rounds-black" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The 26-round loop, round by round" loading="lazy">
+<div id="fig-rounds-black" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="The 26-round loop, round by round">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-rounds-black-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/Round-By-Round.png" class="img-fluid figure-img" loading="lazy" data-ref-parent="fig-rounds" alt="The 26-round loop, round by round">
@@ -574,7 +574,7 @@ Figure&nbsp;7: Two ants looping in the simulator.
 </figcaption>
 </figure>
 </div>
-<div id="fig-rounds-colored" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The 26-round loop, tiles colored by ant" loading="lazy">
+<div id="fig-rounds-colored" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="The 26-round loop, tiles colored by ant">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-rounds-colored-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/Round-By-Round-Colored.png" class="img-fluid figure-img" loading="lazy" data-ref-parent="fig-rounds" alt="The 26-round loop, tiles colored by ant">

@@ -4,13 +4,13 @@
     "items": []
   },
   {
-    "listing": "/blog/index.html",
+    "listing": "/blog/notes/index.html",
     "items": [
       "/blog/posts/langtons-loading-spinner/index.html"
     ]
   },
   {
-    "listing": "/blog/notes/index.html",
+    "listing": "/blog/index.html",
     "items": [
       "/blog/posts/langtons-loading-spinner/index.html"
     ]
