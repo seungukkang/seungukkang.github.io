@@ -1241,6 +1241,608 @@ body.quarto-dark .sk-type-badge {
 }
 
 /* =====================================================
+   Navbar: CV side <-> Blog side
+   Nav items (order fixed in _quarto.yml):
+   1 About · 2-7 CV sections · 8 Blog · 9-10 Notes, Thoughts
+   ===================================================== */
+// Durations are 1/0.75 of the original 0.45s timing (0.75x speed).
+$sk-nav-ease: 0.6s ease;
+
+@mixin sk-nav-expanded {
+  max-width: 12rem;
+  max-height: 3rem;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: max-width $sk-nav-ease, max-height $sk-nav-ease,
+    opacity 0.4s ease 0.2s, visibility 0s linear 0s;
+}
+
+@mixin sk-nav-collapsed {
+  max-width: 0;
+  max-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: max-width $sk-nav-ease, max-height $sk-nav-ease,
+    opacity 0.27s ease, visibility 0s linear 0.6s;
+}
+
+@mixin sk-nav-pill {
+  color: var(--sk-accent) !important;
+  background: var(--sk-accent-muted) !important;
+  border-color: var(--sk-accent-muted) !important;
+}
+
+@mixin sk-nav-plain {
+  color: var(--sk-text-secondary) !important;
+  background: transparent !important;
+}
+
+@mixin sk-nav-cv-side {
+  .navbar .navbar-nav > .nav-item:nth-child(n+2):nth-child(-n+7) { @include sk-nav-expanded; }
+  .navbar .navbar-nav > .nav-item:nth-child(n+9) { @include sk-nav-collapsed; }
+  .navbar .navbar-nav > .nav-item:nth-child(1) > .nav-link { @include sk-nav-pill; }
+  .navbar .navbar-nav > .nav-item:nth-child(8) > .nav-link {
+    @include sk-nav-plain;
+    border-color: var(--sk-border) !important;
+  }
+}
+
+@mixin sk-nav-blog-side {
+  .navbar .navbar-nav > .nav-item:nth-child(n+2):nth-child(-n+7) { @include sk-nav-collapsed; }
+  .navbar .navbar-nav > .nav-item:nth-child(n+9) { @include sk-nav-expanded; }
+  .navbar .navbar-nav > .nav-item:nth-child(1) > .nav-link { @include sk-nav-plain; }
+  .navbar .navbar-nav > .nav-item:nth-child(8) > .nav-link { @include sk-nav-pill; }
+  .navbar .navbar-nav > .nav-item:nth-child(n+9) > .nav-link.active {
+    color: var(--sk-accent) !important;
+    background: transparent !important;
+  }
+}
+
+.navbar .navbar-nav > .nav-item {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.navbar .navbar-nav > .nav-item > .nav-link {
+  transition: color $sk-nav-ease, background $sk-nav-ease, border-color $sk-nav-ease;
+}
+
+// Blog button: always bordered so it keeps its size in both states.
+.navbar .navbar-nav > .nav-item:nth-child(8) {
+  margin-left: 0.45rem;
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--sk-border);
+
+  > .nav-link {
+    border: 1px solid var(--sk-border);
+  }
+}
+
+body:not(.sk-blog) { @include sk-nav-cv-side; }
+body.sk-blog { @include sk-nav-blog-side; }
+
+// First frame after crossing sides: paint the previous state, then animate.
+html.sk-nav-from-cv body.sk-blog { @include sk-nav-cv-side; }
+html.sk-nav-from-blog body:not(.sk-blog) { @include sk-nav-blog-side; }
+
+// The category of the post being read.
+body.sk-cat-notes .navbar .navbar-nav > .nav-item:nth-child(9) > .nav-link,
+body.sk-cat-thoughts .navbar .navbar-nav > .nav-item:nth-child(10) > .nav-link {
+  color: var(--sk-accent) !important;
+}
+
+@media (max-width: 991.98px) {
+  .navbar .navbar-nav > .nav-item:nth-child(8) {
+    margin: 0.35rem 0 0;
+    padding: 0.35rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--sk-border);
+
+    > .nav-link {
+      display: inline-block;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar .navbar-nav > .nav-item,
+  .navbar .navbar-nav > .nav-item > .nav-link {
+    transition: none !important;
+  }
+}
+
+/* =====================================================
+   Blog
+   ===================================================== */
+.sk-blog-page {
+  margin: 0 auto;
+  padding: 0 2.25rem;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.sk-blog-intro {
+  padding: 2.4rem 0 2.2rem;
+  border-bottom: 1px solid var(--sk-border);
+}
+
+.sk-blog-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+
+  a {
+    color: var(--sk-text-muted);
+    font-size: 0.84rem;
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--sk-accent);
+    }
+  }
+}
+
+.sk-post-back {
+  display: inline-block;
+  color: var(--sk-text-muted);
+  font-size: 0.84rem;
+
+  &:hover {
+    color: var(--sk-accent);
+    text-decoration: none;
+  }
+}
+
+.sk-blog-page > .sk-post-back {
+  margin-top: 2.4rem;
+}
+
+.sk-blog-page > .sk-post-back + .sk-blog-section {
+  margin-top: 0.8rem;
+}
+
+.sk-post-list {
+  display: grid;
+}
+
+// Quarto wraps each card link in a <p>; the rows are styled at that level.
+.sk-post-list > p {
+  margin: 0;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--sk-border);
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.sk-post-empty {
+  color: var(--sk-text-muted);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+.sk-post-card {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) max-content;
+  grid-template-areas: "thumb text date";
+  gap: 1.1rem;
+  align-items: center;
+  color: inherit;
+
+  &:hover {
+    color: inherit;
+    text-decoration: none;
+
+    .sk-post-title {
+      color: var(--sk-accent);
+    }
+  }
+}
+
+// Thumbnails always sit on a white square, in light and dark mode.
+.sk-post-thumb {
+  grid-area: thumb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  aspect-ratio: 1;
+  padding: 6px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid var(--sk-border);
+  border-radius: 6px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.sk-post-text {
+  grid-area: text;
+  min-width: 0;
+}
+
+.sk-post-title {
+  display: block;
+  color: var(--sk-text-primary);
+  font-size: 1rem;
+  font-weight: 550;
+  line-height: 1.42;
+  transition: color 0.2s ease;
+}
+
+.sk-post-desc {
+  display: block;
+  color: var(--sk-text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-top: 0.22rem;
+}
+
+.sk-post-date {
+  grid-area: date;
+  color: var(--sk-text-muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Post page ---------- */
+body.sk-post #quarto-content.page-layout-article > main.content {
+  max-width: 760px !important;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+
+body.sk-post #title-block-header {
+  display: block;
+  margin: 2.4rem 0 2.2rem;
+
+  // Same short rule as the section headings (.sk-about-section h2::after).
+  &::after {
+    content: "";
+    display: block;
+    width: 46px;
+    height: 1px;
+    margin-top: 1.1rem;
+    background: var(--sk-text-primary);
+  }
+
+  .quarto-title {
+    margin: 0;
+  }
+
+  .title {
+    color: var(--sk-text-primary);
+    font-size: 2rem;
+    font-weight: 650;
+    line-height: 1.2;
+    margin: 0.5rem 0 0.4rem;
+  }
+
+  .quarto-categories {
+    display: none;
+  }
+
+  .description p,
+  .subtitle {
+    color: var(--sk-text-secondary);
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .quarto-title-meta {
+    display: block;
+    margin-top: 0.6rem;
+  }
+
+  .quarto-title-meta-heading {
+    display: none;
+  }
+
+  .quarto-title-meta-contents p {
+    color: var(--sk-text-muted);
+    font-size: 0.86rem;
+    margin: 0;
+  }
+}
+
+// Section breaks (--- in markdown): Bootstrap fades <hr> to 25%, which is
+// nearly invisible here; keep it opaque in a light muted tone.
+body.sk-post main.content hr {
+  opacity: 1;
+  border-top: 1px solid color-mix(in srgb, var(--sk-text-muted) 32%, transparent);
+  margin: 2.8rem 0;
+}
+
+// Section headings inside a post: same short rule as the CV section titles
+// (.sk-about-section h2::after) and the post title block.
+body.sk-post main.content h2 {
+  color: var(--sk-text-primary);
+  font-size: 1.38rem;
+  font-weight: 600;
+  margin: 2.8rem 0 1rem;
+  padding: 0;
+  border-bottom: 0;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 46px;
+    height: 1px;
+    margin-top: 0.45rem;
+    background: var(--sk-text-primary);
+  }
+}
+
+// References: set off by a short centered rule, a step smaller than the body.
+body.sk-post section#references {
+  font-size: 0.9rem;
+  line-height: 1.6;
+
+  &::before {
+    content: "";
+    display: block;
+    width: 46px;
+    height: 1px;
+    margin: 4rem auto 3.2rem;
+    background: var(--sk-text-primary);
+  }
+
+  > h2 {
+    margin-top: 0;
+  }
+
+  li {
+    margin-bottom: 0.4rem;
+  }
+}
+
+// Title meta on one line: "Seunguk Kang · Dec 13, 2026".
+body.sk-post #title-block-header .quarto-title-meta {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.35rem;
+
+  > div + div::before {
+    content: "·";
+    margin-right: 0.5rem;
+    color: var(--sk-text-muted);
+  }
+
+  > div {
+    display: flex;
+    align-items: baseline;
+  }
+}
+
+// Reuse / Citation appendix that Quarto adds at the end of a post.
+body.sk-post #quarto-appendix {
+  background: transparent !important;
+  margin-top: 3rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--sk-border);
+  color: var(--sk-text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.6;
+
+  section.quarto-appendix-contents {
+    display: block;
+    margin-bottom: 1.2rem;
+
+    &:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0 !important;
+    }
+  }
+
+  details.sk-citation:not([open]) {
+    margin-bottom: 0 !important;
+  }
+
+  h2.quarto-appendix-heading {
+    font-size: 0.9rem !important;
+    font-weight: 600;
+    margin: 0 0 0.35rem;
+    padding: 0;
+    border: 0;
+
+    &::after {
+      content: none;
+    }
+  }
+
+  pre {
+    font-size: 0.78rem;
+    margin: 0.3rem 0 0.8rem;
+    background: var(--sk-bg-code) !important;
+    border: 1px solid var(--sk-border) !important;
+  }
+
+  .quarto-appendix-citeas {
+    background: transparent !important;
+    border: 1px solid var(--sk-border) !important;
+    border-radius: 6px;
+  }
+
+  .quarto-appendix-secondary-label {
+    margin-top: 0.4rem;
+    color: var(--sk-text-muted);
+  }
+}
+
+// Closing line after the open questions: small and centered.
+body.sk-post .sk-post-end {
+  margin: 2.6rem 0 0;
+  color: var(--sk-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+// "← All Notes" at the very end (added by _post.html).
+body.sk-post .sk-post-end-back {
+  margin: 1rem 0 0;
+}
+
+// Citation toggle inside the appendix.
+body.sk-post #quarto-appendix details.sk-citation {
+  > summary {
+    width: fit-content;
+    color: var(--sk-text-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "▸";
+      display: inline-block;
+      margin-left: 0.4rem;
+      color: var(--sk-text-muted);
+      font-size: 0.8rem;
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      color: var(--sk-accent);
+    }
+  }
+
+  &[open] > summary {
+    margin-bottom: 0.35rem;
+
+    &::after {
+      transform: rotate(90deg);
+    }
+  }
+}
+
+// Numbered figure captions: small, centered, muted.
+body.sk-post .quarto-float {
+  margin: 1.6rem 0;
+
+  img {
+    margin-bottom: 0.45rem;
+  }
+}
+
+body.sk-post .quarto-float-caption,
+body.sk-post .quarto-subfloat-caption {
+  margin: 0 auto;
+  max-width: 600px;
+  color: var(--sk-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+body.sk-post .quarto-subfloat-caption {
+  margin-bottom: 1rem;
+}
+
+body.sk-post .sk-caption-label {
+  color: var(--sk-text-secondary);
+  font-weight: 600;
+}
+
+// Embedded demos from lab/ (e.g. the simulator).
+.sk-embed {
+  margin: 1.6rem 0;
+
+  iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 70vh;
+    border: 1px solid var(--sk-border);
+    border-radius: 6px;
+    background: #F8F7F4;
+  }
+
+  figcaption {
+    margin-top: 0.45rem;
+    color: var(--sk-text-muted);
+    font-size: 0.82rem;
+    text-align: right;
+  }
+}
+
+// Post figures: centered, on white, in light and dark mode.
+body.sk-post main.content img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  margin: 1.6rem auto;
+  padding: 6px;
+  box-sizing: content-box;
+  background: #FFFFFF;
+  border-radius: 6px;
+}
+
+body.sk-post main.content p:has(> img:only-child) {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .sk-blog-page {
+    padding: 0 1.25rem;
+  }
+
+  .sk-post-card {
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-areas:
+      "thumb text"
+      "thumb date";
+    column-gap: 0.9rem;
+    row-gap: 0.15rem;
+  }
+
+  .sk-post-thumb {
+    width: 64px;
+  }
+
+  .sk-post-text {
+    align-self: end;
+  }
+
+  .sk-post-date {
+    align-self: start;
+  }
+
+  body.sk-post #quarto-content.page-layout-article > main.content {
+    padding: 0 1.25rem;
+  }
+
+  body.sk-post #title-block-header .title {
+    font-size: 1.6rem;
+  }
+}
+
+/* =====================================================
    Footer
    ===================================================== */
 .nav-footer {

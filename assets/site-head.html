@@ -1,0 +1,32 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // Navbar "About <-> Blog" transition.
+  // A click on an internal link remembers which side (cv | blog) we left from.
+  // If the next page is on the other side, it first paints the navbar in the
+  // previous state (html.sk-nav-from-*), then drops that class so CSS animates.
+  (function () {
+    var KEY = 'sk-nav-from';
+    var side = function () { return /\/blog\//.test(location.pathname) ? 'blog' : 'cv'; };
+    var root = document.documentElement;
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+      sessionStorage.removeItem(KEY);
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (saved && Date.now() - saved.t < 10000 && saved.side !== side() && !reduce) {
+        var from = 'sk-nav-from-' + saved.side;
+        root.classList.add(from);
+        document.addEventListener('DOMContentLoaded', function () {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () { root.classList.remove(from); });
+          });
+        });
+      }
+    } catch (e) {}
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[href]');
+      if (!link || link.target === '_blank' || link.origin !== location.origin) return;
+      try { sessionStorage.setItem(KEY, JSON.stringify({ side: side(), t: Date.now() })); } catch (e) {}
+    });
+  })();
+</script>

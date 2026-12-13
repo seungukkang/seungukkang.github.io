@@ -1,0 +1,65 @@
+---
+title: "Blog"
+title-block-style: none
+listing:
+  - id: notes
+    contents: "posts/*/index.qmd"
+    include:
+      categories: "Notes"
+    sort: "date desc"
+    max-items: 3
+    template: _listing.ejs
+  - id: thoughts
+    contents: "posts/*/index.qmd"
+    include:
+      categories: "Thoughts"
+    sort: "date desc"
+    max-items: 3
+    template: _listing.ejs
+---
+
+::: {.sk-blog-page}
+
+```{=html}
+<div class="sk-blog-intro">
+  <p class="sk-about-intro">Things I’m studying and thinking about, written down as I go.<br>I’m still learning, so corrections are always welcome. Want to talk more about anything here? Feel free to reach out!</p>
+  <div class="sk-social-links">
+    <a href="mailto:drkd319@kaist.ac.kr" aria-label="Email Seunguk Kang">
+      <i class="bi bi-envelope" aria-hidden="true"></i>
+      Email
+    </a>
+    <a href="https://www.linkedin.com/in/seungukkang319/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+      <i class="bi bi-linkedin" aria-hidden="true"></i>
+      LinkedIn
+    </a>
+  </div>
+</div>
+
+<section class="sk-about-section sk-blog-section">
+  <div class="sk-blog-section-head">
+    <h2>Notes</h2>
+    <a href="notes/">View all →</a>
+  </div>
+```
+
+::: {#notes}
+:::
+
+```{=html}
+</section>
+
+<section class="sk-about-section sk-blog-section">
+  <div class="sk-blog-section-head">
+    <h2>Thoughts</h2>
+    <a href="thoughts/">View all →</a>
+  </div>
+```
+
+::: {#thoughts}
+:::
+
+```{=html}
+</section>
+```
+
+:::

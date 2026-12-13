@@ -1,0 +1,17 @@
+<div class="sk-post-list">
+<% if (items.length === 0) { %>
+  <p class="sk-post-empty">No posts yet.</p>
+<% } %>
+<% for (const item of items) { %>
+  <a class="sk-post-card" href="<%- item.path %>" <%= metadataAttrs(item) %>>
+    <span class="sk-post-thumb">
+      <% if (item.image) { %><img src="<%- item.image %>" alt="" loading="lazy"><% } %>
+    </span>
+    <span class="sk-post-text">
+      <span class="sk-post-title"><%= item.title %></span>
+      <% if (item.description) { %><span class="sk-post-desc"><%= item.description %></span><% } %>
+    </span>
+    <span class="sk-post-date"><%= item.date %></span>
+  </a>
+<% } %>
+</div>

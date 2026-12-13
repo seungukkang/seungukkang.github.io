@@ -1,11 +1,14 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - lab/
 
 website:
   title: "Seunguk Kang"
   description: "Researcher · AI & Computational Chemistry"
   site-url: "https://seungukkang.github.io"
+  open-graph: true
 
   navbar:
     left:
@@ -23,6 +26,14 @@ website:
         href: index.qmd#honors-and-awards
       - text: "Activities"
         href: index.qmd#extra-activities
+      # Keep this order: custom.scss selects Blog / Notes / Thoughts as
+      # nav items 8, 9 and 10 to switch the navbar between CV and blog.
+      - text: "Blog"
+        href: blog/index.qmd
+      - text: "Notes"
+        href: blog/notes/index.qmd
+      - text: "Thoughts"
+        href: blog/thoughts/index.qmd
 
   page-footer:
     center: |
@@ -41,3 +52,5 @@ format:
     monofont: "JetBrains Mono"
     fontsize: 1rem
     linestretch: 1.7
+    include-in-header:
+      - file: assets/site-head.html

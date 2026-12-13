@@ -1,0 +1,160 @@
+---
+title: "Langton’s Loading Spinner"
+author: Seunguk Kang
+description: "A loading spinner made from Langton’s ants."
+date: 2026-12-13
+categories: [Notes]
+image: figures/Langtons-Loading-Spinner-Square-Transparent.gif
+open-graph:
+  image: figures/Langtons-Loading-Spinner-Social-Card.png
+license: "CC BY"
+citation: true
+---
+
+I made something fun today.
+
+![](figures/Langtons-Loading-Spinner-Square-Transparent.gif){fig-alt="Langton’s Loading Spinner" width="108px"}
+
+![](figures/Langtons-Loading-Spinner-Period-28-Delay-56.gif){fig-alt="A larger spinner with a 28-round loop" width="108px"}
+
+It looks like a dizzy chaotic loading spinner, but it’s actually two ants traveling.
+
+---
+
+You’ve probably heard of **Langton’s ant** (Langton, 1986).
+
+Simple rules: 
+
+- If the ant is on a white square, it turns 90° to the right. 
+- If it’s on a black square, it turns 90° to the left. 
+- Either way, it flips the color of the square it’s on and takes one step forward.
+
+![Langton’s ant rules on a square grid.](figures/Langton-Ant-Square-Rules-English.png){loading="lazy" #fig-square-rules fig-alt="Langton’s ant rules on a square grid" width="397px"}
+
+Start with a white board and the ant wanders around for a while. Then, out of nowhere, it gets into a groove, repeating the same moves and leaving a trail in one direction. This is known as a **highway**.
+
+![After about 10,000 steps, the ant settles into a highway.](figures/Langton-Ant-Highway-Downright-No-Timer-White.gif){loading="lazy" #fig-highway fig-alt="Langton’s ant building a highway" width="456px"}
+
+I love that rules this simple can pull off such unexpected structure. So cool.
+
+---
+
+What if I put the ant on a **hexagonal grid**? Turns out people had already looked into that :(. I skimmed a paper about the equivalent walk on a honeycomb lattice: [Webb and Cohen (2014)](https://arxiv.org/abs/1404.3629).
+
+Their ant (the paper calls it a “particle,” but I’ll stick with “ant” here) walks along the edges of a honeycomb, while mine hops between hexagonal tiles. Same walk, though: one ant can only ever reach two-thirds of the tiles, and joining the centers of those tiles gives exactly their honeycomb (@fig-honeycomb).
+
+![The same walk on a honeycomb lattice. The shaded tiles are never visited.](figures/Hexagonal-Ant-Honeycomb-Lattice.png){loading="lazy" #fig-honeycomb fig-alt="Hexagonal tiles with the centers of the visitable tiles joined into a honeycomb lattice; every third tile is shaded as never visited, and arrows show the ant's first six moves looping around one of them" width="650px"}
+
+- **The rules.** 
+	- Turn 60° right on a white tile or 60° left on a black one. 
+	- Then flip the tile’s color and move one tile forward.
+	- (In the paper, each site holds a “right” or “left” scatterer that flips after the ant passes; here that’s a white or black tile.)
+	
+- **The ant returns after its first six moves.** 
+	- The ant turns right on each of its first six moves, tracing a little hexagon. When it gets back, the starting tile is black, so it turns left on its next move. The next loop takes 18 moves. The first four returns are at steps **6, 24, 30, and 72**. [OEIS A275302](https://oeis.org/A275302)
+	
+- **It keeps coming back.** 
+	- On an all-white board, the ant returns to its starting tile infinitely often. Between consecutive returns, it traces a mirror-symmetric loop without revisiting any other tile. (Theorem 3.2, the Cyclic Decomposition Theorem, in the paper.)
+	
+- **How far can it go?** 
+	- The ant returns to its starting tile infinitely often, with a mirror-symmetric pattern, but does the pattern keep growing without limit?
+		- Webb and Cohen conjectured that it does: the ant eventually travels arbitrarily far from its starting tile. They call the combination of these two behaviors (returning infinitely often & traveling arbitrarily far from its starting tile) *pulsating motion*.
+
+---
+
+That got me wondering. ***What if I added a second ant to tag along and erase the first ant’s trail?*** Think of going over an old line with a dry-erase marker that’s running out of ink (which is super annoying). Maybe the two ants could keep moving in a loop within a finite patch of the board?
+
+So I built a little simulator. Drop a few ants onto the grid, mess with the speed, and see what they get up to. 
+
+```{=html}
+<figure class="sk-embed">
+  <iframe src="../../../lab/hexagonal-langtons-ant/index.html" title="Hexagonal Langton’s ant simulator" loading="lazy"></iframe>
+  <figcaption><a href="../../../lab/hexagonal-langtons-ant/index.html" target="_blank" rel="noopener">Open the simulator in a new tab ↗</a></figcaption>
+</figure>
+```
+
+The simulator uses the same rules: turn 60° right on a white tile or 60° left on a black one, flip the tile, and step forward.
+
+Each ant is drawn as an outline inside the tile it’s standing on, and the gap in the outline shows which way it’s facing (@fig-hex-rules). Click anywhere to drop an ant!
+
+![Our ant and its rules. Left: one ant, up close. Right: one step on a white tile and on a black tile.](figures/Hexagonal-Ant-Rules-Simulator.png){loading="lazy" #fig-hex-rules fig-alt="Hexagonal ant rules, drawn in the simulator’s style" width="650px"}
+
+A single ant kept coming back to the starting tile, leaving a mirror-symmetric trace. Here’s what the board looks like at the first nine returns:
+
+![A single ant on a hexagonal grid at its first nine returns to the starting tile.](figures/Langton-Hexagonal-First-Nine-Returns-White.png){loading="lazy" #fig-nine-returns fig-alt="First nine returns of a single ant on a hexagonal grid" width="650px"}
+
+and with a few ants at once: Absolute chaos.
+
+![Several ants at once.](figures/Langton-Chaos-Multiple-Ants-Recording.gif){loading="lazy" #fig-chaos fig-alt="Several ants at once: Absolute chaos" width="520px"}
+
+---
+
+Anyway, back to the point. Could two ants erase each other’s trails and keep looping around the same finite patch of the board? I already made a simulator, so I just started clicking the same tile with different time gaps. And got this:
+
+![Two ants looping in the simulator.](figures/Langtons-Loading-Spinner-On-Board-Four-Cycles-075.gif){loading="lazy" #fig-spinner-simulator fig-alt="The spinner in the simulator" width="400px"}
+
+... Looks like a loading spinner to me. I’m calling it **Langton’s Loading Spinner**. I think I should use this as an actual loading spinner for my website or smth.
+
+To get this loop on your monitor, start with an empty board and let the first ant take **three steps**. Drop the second ant on the starting tile before the first one takes step four. It’s easier if you slow the simulator down, but it’s not that hard even at a fast speed. I’ll call the gap between the two ants the **head start**.
+
+I went through the loop one round at a time: 
+
+::: {#fig-rounds}
+![Round by round.](figures/Langtons-Loading-Spinner-Rounds-1.png){loading="lazy" #fig-rounds-black fig-alt="The 26-round loop, round by round"}
+
+![Tiles colored by the ant that flipped them (blue: first ant, orange: second).](figures/Langtons-Loading-Spinner-Rounds-2.png){loading="lazy" #fig-rounds-colored fig-alt="The 26-round loop, tiles colored by ant"}
+
+The 26-round loop from a 3-step head start.
+:::
+
+The blue ant moves first in each round, and the orange ant goes right after it. Frame 0 is the moment the second ant joins.
+
+Compare frames 0 and 13. The black tiles and both ants’ positions and headings are all rotated by **180°**. The rules work the same way after a half-turn, so the next 13 rounds play out as a rotated copy of the first 13. Two half-turns bring the whole state back at round **26**. The entire loop fits on **16 tiles**.
+
+---
+
+**Are there more spinners?**
+
+Yes. I checked head starts from 0 to 128 steps. With 56 of those timings, the board and both ants came back to the same state within 100,000 rounds. The loops I found ran from 20 to 140 rounds.
+
+::: {#fig-spinner-gallery}
+![](figures/Langtons-Loading-Spinners-Period-020-Uniform.gif){loading="lazy" fig-alt="Spinners with a 20-round loop" width="474px"}
+
+![](figures/Langtons-Loading-Spinners-Period-024-Uniform.gif){loading="lazy" fig-alt="Spinners with a 24-round loop" width="474px"}
+
+![](figures/Langtons-Loading-Spinners-Period-026-Uniform.gif){loading="lazy" fig-alt="Spinners with a 26-round loop" width="474px"}
+
+![](figures/Langtons-Loading-Spinners-Period-028-Uniform.gif){loading="lazy" fig-alt="Spinners with a 28-round loop" width="474px"}
+
+![](figures/Langtons-Loading-Spinners-Period-044-Uniform.gif){loading="lazy" fig-alt="Spinners with a 44-round loop" width="237px"}
+
+![](figures/Langtons-Loading-Spinners-Period-048-Uniform.gif){loading="lazy" fig-alt="Spinners with a 48-round loop" width="237px"}
+
+![](figures/Langtons-Loading-Spinners-Period-064-Uniform.gif){loading="lazy" fig-alt="Spinners with a 64-round loop" width="474px"}
+
+![](figures/Langtons-Loading-Spinners-Period-088-Uniform.gif){loading="lazy" fig-alt="Spinners with an 88-round loop" width="237px"}
+
+![](figures/Langtons-Loading-Spinners-Period-136-Uniform.gif){loading="lazy" fig-alt="Spinners with a 136-round loop" width="237px"}
+
+![](figures/Langtons-Loading-Spinners-Period-140-Uniform.gif){loading="lazy" fig-alt="Spinners with a 140-round loop" width="237px"}
+
+Spinners found for head starts from 0 to 128 steps, grouped by loop length (20 to 140 rounds).
+:::
+
+So, those two spinners at the very top of this post? The first was the 3-step one we just walked through (26 rounds), and the second came from a 56-step head start and loops every 28 rounds.
+
+---
+
+Poking at just one spinner turned up that neat half-turn symmetry, and I suspect there are plenty more patterns like it hiding in these ants. A few questions I’d love to dig into:
+
+- What’s the smallest set of black tiles that traps a single ant in a finite loop?
+- Why do the head starts come in pairs (2 & 3, 8 & 9, 12 & 13, …; see @fig-spinner-gallery)? It looks simple, but it might be a good way into the general rules behind these loops.
+- So far, I’ve only dropped both ants on the same tile, with a time gap between them. What kinds of patterns show up when the second ant starts on a different tile?
+
+Questions aside, though, I just think it’s wonderful that rules this simple can make something as fun as this spinner :)
+
+## References
+
+1. Langton, C. G. (1986). Studying artificial life with cellular automata. *Physica D: Nonlinear Phenomena*, 22(1–3), 120–149. [doi:10.1016/0167-2789(86)90237-X](https://doi.org/10.1016/0167-2789(86)90237-X)
+2. Webb, B., & Cohen, E. G. D. (2014). Self-avoiding modes of motion in a deterministic Lorentz lattice gas. *Journal of Physics A: Mathematical and Theoretical*, 47(31), 315202. [doi:10.1088/1751-8113/47/31/315202](https://doi.org/10.1088/1751-8113/47/31/315202) · [arXiv:1404.3629](https://arxiv.org/abs/1404.3629)
+3. OEIS Foundation. A275302: Iterations at which Langton's Ant living on triangular tiling passes through the origin. *The On-Line Encyclopedia of Integer Sequences*. [oeis.org/A275302](https://oeis.org/A275302)

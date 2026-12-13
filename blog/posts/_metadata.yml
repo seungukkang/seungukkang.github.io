@@ -1,0 +1,8 @@
+# Settings for individual posts (overrides blog/_metadata.yml).
+body-classes: sk-blog sk-post
+include-after-body:
+  - file: _post.html
+# Shorter labels inside the Citation toggle.
+language:
+  appendix-attribution-cite-as: "Cite as:"
+  appendix-attribution-bibtex: "BibTeX:"

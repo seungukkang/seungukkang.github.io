@@ -1,0 +1,82 @@
+<script>
+  // Turn the post's category into a "← Notes" link above the
+  // title and highlight that category in the navbar.
+  (function () {
+    var header = document.querySelector('#title-block-header');
+    var category = header && header.querySelector('.quarto-category');
+    if (!category) return;
+    var name = category.textContent.trim();
+    var slug = name.toLowerCase();
+    document.body.classList.add('sk-cat-' + slug);
+    // Reuse the navbar's own link to this category: Quarto already resolved
+    // its path, so it works however the post URL was opened.
+    var navLink = Array.prototype.find.call(
+      document.querySelectorAll('.navbar-nav .nav-link'),
+      function (a) { return a.textContent.trim() === name; }
+    );
+    var back = document.createElement('a');
+    back.className = 'sk-post-back';
+    back.href = navLink ? navLink.getAttribute('href') : '../../' + slug + '/index.html';
+    back.textContent = '← ' + name;
+    header.insertBefore(back, header.firstChild);
+
+    // Closing line shared by every post, right after References
+    // (or before the Reuse / Citation appendix if a post has no references).
+    var closing = document.createElement('div');
+    closing.className = 'sk-post-end';
+    closing.innerHTML = '<p>If anything here sparked an idea or a question, I’d love to hear it.<br>' +
+      'Reach out by email or LinkedIn!</p>';
+    var refs = document.querySelector('main.content section#references');
+    var appendix = document.querySelector('#quarto-appendix');
+    if (refs) refs.after(closing);
+    else if (appendix) appendix.before(closing);
+    else document.querySelector('main.content').appendChild(closing);
+
+    // "← All Notes" as the last thing on the page, below Reuse / Citation.
+    var main = document.querySelector('main.content');
+    if (main) {
+      var all = document.createElement('a');
+      all.className = 'sk-post-back';
+      all.href = back.href;
+      all.textContent = '← All ' + name;
+      var wrap = document.createElement('p');
+      wrap.className = 'sk-post-end-back';
+      wrap.appendChild(all);
+      main.appendChild(wrap);
+    }
+  })();
+
+  // Spell out what the license means next to "CC BY 4.0".
+  (function () {
+    var license = document.querySelector('#quarto-reuse a[rel="license"]');
+    if (license) license.insertAdjacentText('afterend', ' — free to reuse with attribution.');
+  })();
+
+  // Citation: collapsed by default, opens on click.
+  (function () {
+    var section = document.querySelector('#quarto-citation');
+    var heading = section && section.querySelector('.quarto-appendix-heading');
+    if (!heading) return;
+    var details = document.createElement('details');
+    details.className = 'sk-citation';
+    var summary = document.createElement('summary');
+    summary.textContent = heading.textContent.trim();
+    details.appendChild(summary);
+    while (heading.nextSibling) details.appendChild(heading.nextSibling);
+    heading.replaceWith(details);
+  })();
+
+  // Caption labels: Quarto writes "Figure 1: ..." (its "." delimiter comes out
+  // doubled); show them as a bold "Figure 1." instead.
+  document.querySelectorAll('.quarto-float-caption').forEach(function (caption) {
+    var text = caption.firstChild;
+    if (!text || text.nodeType !== Node.TEXT_NODE) return;
+    var match = text.data.match(/^(\s*)(Figure|Table)\u00a0(\d+):\s*/);
+    if (!match) return;
+    var label = document.createElement('strong');
+    label.className = 'sk-caption-label';
+    label.textContent = match[2] + '\u00a0' + match[3] + '.';
+    text.data = ' ' + text.data.slice(match[0].length);
+    caption.insertBefore(label, text);
+  });
+</script>

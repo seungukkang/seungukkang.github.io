@@ -1,0 +1,30 @@
+---
+title: "Thoughts"
+title-block-style: none
+listing:
+  id: posts
+  contents: "../posts/*/index.qmd"
+  include:
+    categories: "Thoughts"
+  sort: "date desc"
+  template: ../_listing.ejs
+---
+
+::: {.sk-blog-page}
+
+```{=html}
+<a class="sk-post-back" href="../">← Blog</a>
+<section class="sk-about-section sk-blog-section">
+  <div class="sk-blog-section-head">
+    <h2>Thoughts</h2>
+  </div>
+```
+
+::: {#posts}
+:::
+
+```{=html}
+</section>
+```
+
+:::

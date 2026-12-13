@@ -1,0 +1,4 @@
+# Shared settings for every page under blog/.
+body-classes: sk-blog
+page-layout: article
+date-format: "MMM D, YYYY"
