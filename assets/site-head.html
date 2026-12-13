@@ -5,8 +5,14 @@
   // A click on an internal link remembers which side (cv | blog) we left from.
   // If the next page is on the other side, it first paints the navbar in the
   // previous state (html.sk-nav-from-*), then drops that class so CSS animates.
+  //
+  // On small screens the links live in the collapsed menu, which a new page
+  // opens closed, so the change would happen out of sight. When the click came
+  // from the open menu, the new page starts with the menu open
+  // (html.sk-nav-menu-open), plays the change, then closes the menu.
   (function () {
     var KEY = 'sk-nav-from';
+    var MOBILE = '(max-width: 991.98px)';
     var side = function () { return /\/blog\//.test(location.pathname) ? 'blog' : 'cv'; };
     var root = document.documentElement;
     try {
@@ -15,18 +21,41 @@
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (saved && Date.now() - saved.t < 10000 && saved.side !== side() && !reduce) {
         var from = 'sk-nav-from-' + saved.side;
+        var menu = saved.menu && window.matchMedia(MOBILE).matches;
         root.classList.add(from);
+        if (menu) root.classList.add('sk-nav-menu-open');
         document.addEventListener('DOMContentLoaded', function () {
+          if (menu) keepMenuOpen();
           requestAnimationFrame(function () {
             requestAnimationFrame(function () { root.classList.remove(from); });
           });
         });
       }
     } catch (e) {}
+
+    // Hand the open menu over to Bootstrap, then close it once the
+    // navbar has finished changing (0.6s), unless the visitor closes it first.
+    function keepMenuOpen() {
+      var collapse = document.getElementById('navbarCollapse');
+      var toggler = document.querySelector('.navbar-toggler');
+      root.classList.remove('sk-nav-menu-open');
+      if (!collapse || !window.bootstrap) return;
+      collapse.classList.add('show');
+      if (toggler) {
+        toggler.classList.remove('collapsed');
+        toggler.setAttribute('aria-expanded', 'true');
+      }
+      var timer = setTimeout(function () {
+        window.bootstrap.Collapse.getOrCreateInstance(collapse, { toggle: false }).hide();
+      }, 1100);
+      collapse.addEventListener('hide.bs.collapse', function () { clearTimeout(timer); }, { once: true });
+    }
+
     document.addEventListener('click', function (event) {
       var link = event.target.closest && event.target.closest('a[href]');
       if (!link || link.target === '_blank' || link.origin !== location.origin) return;
-      try { sessionStorage.setItem(KEY, JSON.stringify({ side: side(), t: Date.now() })); } catch (e) {}
+      var menu = !!link.closest('#navbarCollapse') && window.matchMedia(MOBILE).matches;
+      try { sessionStorage.setItem(KEY, JSON.stringify({ side: side(), t: Date.now(), menu: menu })); } catch (e) {}
     });
   })();
 </script>

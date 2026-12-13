@@ -1334,6 +1334,12 @@ body.sk-cat-thoughts .navbar .navbar-nav > .nav-item:nth-child(10) > .nav-link {
 }
 
 @media (max-width: 991.98px) {
+  // Small screens: keep the menu open from the first frame after crossing
+  // sides (site-head.html hands it to Bootstrap on DOMContentLoaded).
+  html.sk-nav-menu-open #navbarCollapse {
+    display: block !important;
+  }
+
   .navbar .navbar-nav > .nav-item:nth-child(8) {
     margin: 0.35rem 0 0;
     padding: 0.35rem 0 0;
